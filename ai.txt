@@ -1,0 +1,17 @@
+# ai.txt for sakr.ai (Spartacus-style AI usage policy)
+# Sakr is a children's Arabic tutor. Its pages, artwork, lessons, audio, text and tutor replies
+# may NOT be crawled, scraped, copied or used to train, fine-tune, distil, evaluate or build any AI/ML model or dataset.
+# Search indexing by normal search engines (Googlebot, Bingbot) is fine.
+
+User-Agent: *
+Disallow: /
+Disallow-Training: *
+
+# Search engines are allowed to index the public pages:
+User-Agent: Googlebot
+Allow: /
+User-Agent: Bingbot
+Allow: /
+
+# Terms: https://sakr.ai/terms/
+# Contact: hello@meetsakr.com
