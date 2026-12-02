@@ -1,0 +1,175 @@
+
+</div>
+
+<noscript><p style="padding:20px;text-align:center">Please turn on JavaScript to use the Arabic tutor.</p></noscript>
+<svg id="svg-defs" width="0" height="0" style="position:absolute;width:0;height:0;overflow:hidden" aria-hidden="true" focusable="false"><defs>
+  <linearGradient id="g-body" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#eab070"/><stop offset="1" stop-color="#d08f52"/></linearGradient>
+  <linearGradient id="g-head" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#b97b45"/><stop offset="1" stop-color="#d9995c"/></linearGradient>
+  <linearGradient id="g-wing" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#c4884f"/><stop offset="1" stop-color="#e3a868"/></linearGradient>
+  <linearGradient id="g-sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:var(--sky1)"/><stop offset=".62" style="stop-color:var(--sky2)"/><stop offset="1" style="stop-color:var(--sky3)"/></linearGradient>
+  <pattern id="p-sky" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M20 4 L24 16 L36 20 L24 24 L20 36 L16 24 L4 20 L16 16Z" fill="none" style="stroke:var(--skyline-pat)" stroke-width=".8"/></pattern>
+  <radialGradient id="g-sun"><stop offset="0" stop-color="#fff4c4"/><stop offset=".6" stop-color="#f6c444"/><stop offset="1" stop-color="#ffc22e"/></radialGradient>
+  <linearGradient id="g-sea" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:var(--sea1)"/><stop offset="1" style="stop-color:var(--sea2)"/></linearGradient>
+  <linearGradient id="g-dune1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:var(--dune1)"/><stop offset="1" style="stop-color:var(--dune1b)"/></linearGradient>
+  <linearGradient id="g-dune2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:var(--dune2)"/><stop offset="1" style="stop-color:var(--dune2b)"/></linearGradient>
+  <linearGradient id="g-lantern" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffe9a6"/><stop offset="1" stop-color="#ffc22e"/></linearGradient>
+  <linearGradient id="g-lantern-hot" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff3c4"/><stop offset=".5" stop-color="#f6c444"/><stop offset="1" stop-color="#ff9a5c"/></linearGradient>
+  <linearGradient id="g-glass" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7fe0d6"/><stop offset="1" stop-color="#1f9bd8"/></linearGradient>
+  <radialGradient id="g-glow"><stop offset="0" stop-color="#ffd36b" stop-opacity=".75"/><stop offset="1" stop-color="#ffd36b" stop-opacity="0"/></radialGradient>
+  <radialGradient id="g-pearl" cx=".35" cy=".3"><stop offset="0" stop-color="#ffffff"/><stop offset=".55" stop-color="#f3ece4"/><stop offset="1" stop-color="#d6dff0"/></radialGradient>
+  <linearGradient id="g-flame" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#ff7a5c"/><stop offset=".55" stop-color="#ffc22e"/><stop offset="1" stop-color="#ffe08a"/></linearGradient>
+  <linearGradient id="g-gold" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f6d77a"/><stop offset="1" stop-color="#f5b82e"/></linearGradient>
+  <linearGradient id="g-gold2" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#f5b82e"/><stop offset=".45" stop-color="#f6d77a"/><stop offset="1" stop-color="#e6a312"/></linearGradient>
+</defs></svg>
+<div id="storage-warning" class="banner hidden">⚠️ هذا المتصفح لا يحفظ التقدم <span class="en">This browser mode can't save progress (private mode?). Progress will reset when the page closes.</span></div>
+
+<!-- PROFILE PICKER -->
+<section id="picker" class="screen">
+  <button class="icon-btn corner" data-act="open-parent" aria-label="Parent view" title="Parent view">👪</button>
+  <div class="picker-inner">
+    <h1 class="picker-title">مَنْ يَلْعَبُ اليَوْمَ؟</h1>
+    <p class="en en-block center picker-sub">Who's playing today?</p>
+    <div class="profile-grid" id="profile-grid"></div>
+  </div>
+</section>
+
+<!-- MAIN APP -->
+<div id="app" class="hidden">
+  <div class="sticky">
+    <header class="topbar">
+      <div class="topbar-inner">
+        <button class="who" data-act="switch-profile" title="Switch learner">
+          <span class="face" id="who-face"></span>
+          <span class="who-txt"><span id="who-name" dir="auto"></span><span class="lvl-badge" title="Level">⭐ <span id="lvl-count">1</span></span></span>
+        </button>
+        <div class="stats">
+          <span class="chip fire" id="streak-chip" title="Days in a row you practised"><span id="flame-ic"></span><span id="streak-count">0</span></span>
+          <button class="chip coin" id="coin-chip" data-act="tab" data-arg="shop" title="Coins: spend them in the shop"><span id="coin-ic"></span><span id="coin-count">0</span></button>
+          <span class="chip xp show-lg" title="Experience points"><span id="pearl-ic"></span><span id="xp-count">0</span></span>
+          <button class="icon-btn" data-act="menu" id="menu-btn" aria-label="Settings" aria-expanded="false"><span id="gear-ic"></span></button>
+        </div>
+      </div>
+      <div id="menu" class="menu hidden" role="menu">
+        <button class="menu-item" data-act="voice-open" role="menuitem">🗣️ <span class="en">Voice &amp; dialect</span></button>
+        <button class="menu-item" data-act="sound-toggle" id="sound-btn" role="menuitem">🔊</button>
+        <button class="menu-item" data-act="theme-toggle" id="theme-btn" role="menuitem">🌙</button>
+        <button class="menu-item" data-act="open-parent" role="menuitem">👪 <span class="en">Parent view</span></button>
+        <button class="menu-item" data-act="switch-profile" role="menuitem">🔁 <span class="en">Switch player</span></button>
+      </div>
+    </header>
+  </div>
+  <nav class="tabs" aria-label="Sections"><div class="tabs-inner" id="tabs"></div></nav>
+  <div id="more" class="more hidden" role="dialog" aria-label="Learn corner"><div class="more-box"><div class="more-head"><b>رُكْن التَّعَلُّم <span class="en">Learn corner</span></b><button class="icon-btn" data-act="more-close" aria-label="Close">✖️</button></div><div id="more-top"></div><div class="more-grid" id="more-grid"></div><div id="more-foot"></div></div></div>
+  <main>
+    <section id="tab-home" class="tab"></section>
+    <section id="tab-journey" class="tab hidden"></section>
+    <section id="tab-games" class="tab hidden"></section>
+    <section id="tab-dialects" class="tab hidden"></section>
+    <section id="tab-words" class="tab hidden"></section>
+    <section id="tab-grammar" class="tab hidden"></section>
+    <section id="tab-stories" class="tab hidden"></section>
+    <section id="tab-poem" class="tab hidden"></section>
+    <section id="tab-write" class="tab hidden">
+      <div class="card stack">
+        <div class="section-title">
+          <h2>✏️ لَوْحَةُ الكِتَابَة</h2>
+          <p class="en en-block">Handwriting practice: pick a letter, write it with your finger or mouse, then compare with the model.</p>
+        </div>
+        <div class="letters" id="wb-letters"></div>
+        <div class="row between">
+          <div>
+            <div class="ar-xl" id="wb-target"></div>
+            <div class="en en-block" id="wb-target-en"></div>
+          </div>
+          <div class="forms" id="wb-forms"></div>
+        </div>
+        <div class="row">
+          <button class="toggle" data-act="wb-mode" id="wb-mode-btn"></button>
+          <button class="toggle" data-act="wb-trace" id="wb-trace-btn"></button>
+        </div>
+        <div class="canvas-wrap"><canvas id="wb" aria-label="Writing board"></canvas></div>
+        <div class="row">
+          <button class="btn ghost" data-act="wb-undo">↩️ تراجع <span class="en">Undo</span></button>
+          <button class="btn ghost" data-act="wb-clear">🧽 مسح <span class="en">Clear</span></button>
+          <button class="btn grow" data-act="wb-compare">👀 قارن بالنموذج <span class="en">Compare with model</span></button>
+        </div>
+        <div id="wb-check" class="hidden"></div>
+      </div>
+    </section>
+    <section id="tab-letters" class="tab hidden"></section>
+    <section id="tab-quiz" class="tab hidden"></section>
+    <section id="tab-shop" class="tab hidden"></section>
+  </main>
+</div>
+
+<!-- PARENT VIEW -->
+<section id="parent" class="screen hidden"><div class="parent-wrap" id="parent-body"></div></section>
+
+<!-- AI TUTOR (prototype) -->
+<section id="tutor" class="tutor hidden" aria-label="Sakr, your AI Arabic tutor">
+  <header class="tt-top">
+    <button class="tt-who" data-tact="settings" aria-label="Tutor and voice settings">
+      <span class="tt-av" id="tt-av"></span>
+      <span class="tt-nm"><b>صَقْر</b><span class="tt-ai">AI tutor</span></span>
+    </button>
+    <div class="tt-stars" id="tt-stars" aria-label="Stars this session"></div>
+    <button class="tt-ib" data-tact="settings" aria-label="Voice and dialect" id="tt-set"></button>
+    <button class="tt-explore" data-tact="explore" id="tt-exp"><span>اِسْتَكْشِف</span><span class="en">Explore</span></button>
+  </header>
+  <main class="tt-chat" id="tt-chat" aria-live="polite" aria-relevant="additions"></main>
+  <footer class="tt-composer" id="tt-composer">
+    <div class="tt-chips" id="tt-chips" role="group" aria-label="Quick replies"></div>
+    <form class="tt-input" id="tt-form" autocomplete="off">
+      <button type="button" class="tt-mic" data-tact="mic" id="tt-mic" aria-label="Talk to Sakr"></button>
+      <input id="tt-text" type="text" dir="auto" maxlength="200" placeholder="اُكْتُب هُنَا… · Type here" aria-label="Type a reply">
+      <button type="submit" class="tt-send" id="tt-send" aria-label="Send"></button>
+    </form>
+  </footer>
+</section>
+<button id="tt-back" class="tt-back hidden" data-tact="back" aria-label="Back to Sakr, your tutor"><span class="tt-back-av" id="tt-back-av"></span><span>صَقْر <span class="en">Tutor</span></span></button>
+
+<!-- FALCON HOME (v16): Sakr the falcon is the app's front door (replaces the old home) -->
+<section id="mh" class="mh hidden" aria-label="صَقْر">
+  <header class="mh-top">
+    <button class="mh-who" data-act="mh-dress" id="mh-who"></button>
+    <div class="mh-stats">
+      <span class="mh-chip fire" id="mh-streak"></span>
+      <span class="mh-chip coin" id="mh-coins"></span>
+      <button class="mh-grid-btn" data-act="mh-grid" id="mh-grid-btn" aria-label="كُلُّ الأَنْشِطَة" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="6.5" height="6.5" rx="2"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="2"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="2"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="2"/></svg></button>
+    </div>
+  </header>
+  <main class="mh-chat" id="mh-chat" aria-live="polite" aria-relevant="additions"></main>
+  <footer class="mh-foot" id="mh-foot">
+    <div class="mh-chips" id="mh-chips" role="group" aria-label="رُدُود سَرِيعَة"></div>
+    <div id="mh-compose"></div>
+  </footer>
+</section>
+<div id="mh-sheet" class="mh-sheet hidden" role="dialog" aria-modal="true" aria-label="كُلُّ الأَنْشِطَة"><div class="mh-sheet-box" id="mh-sheet-box"></div></div>
+<button id="mh-back" class="mh-back hidden" data-act="mh-back" aria-label="رُجُوع إِلَى صَقْر"><span class="mh-back-av" id="mh-back-av"></span><span class="mh-back-t" id="mh-back-t">صَقْر</span></button>
+<!-- HOMEWORK HELPER (v16): وَاجِبُ العَرَبِيّ — coaching, never the finished answer -->
+<section id="hw" class="hw hidden" aria-label="وَاجِبُ العَرَبِيّ">
+  <header class="hw-top">
+    <button class="hw-x" data-act="hw-close" aria-label="رُجُوع إِلَى صَقْر"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.5 6l6 6-6 6"/></svg></button>
+    <div class="hw-title"><b>وَاجِبُ العَرَبِيّ</b><span class="en">Arabic homework</span></div>
+    <span class="hw-av" id="hw-av" aria-hidden="true"></span>
+  </header>
+  <main class="hw-chat" id="hw-chat" aria-live="polite" aria-relevant="additions"></main>
+  <footer class="hw-foot" id="hw-foot"></footer>
+  <input type="file" id="hw-cam" accept="image/*" capture="environment" hidden>
+  <input type="file" id="hw-file" accept="image/jpeg,image/png,image/webp,image/heic,image/*" hidden>
+</section>
+
+<!-- ISLANDS HOME (v17 demo): a calm home with Sakr, a few big islands, and a bottom tab bar for everything else -->
+<section id="il" class="il hidden" aria-label="الرَّئِيسِيَّة">
+  <header class="il-top">
+    <button class="il-av" id="il-av" data-act="il-tab" data-arg="me"></button>
+    <span class="il-coins" id="il-coins"></span>
+  </header>
+  <main class="il-page" id="il-page"></main>
+</section>
+<nav id="il-nav" class="il-nav hidden" aria-label="الأَقْسَام"></nav>
+
+<div id="modal" class="modal hidden" role="dialog" aria-modal="true" aria-label="نَافِذَة Dialog"><div class="modal-box" id="modal-box"></div></div>
+<div id="toast" role="status" aria-live="polite"></div>
+
+<script defer src="./app.637487b32e.js"></script>
