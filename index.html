@@ -18,7 +18,7 @@
 <link rel="manifest" href="./manifest.webmanifest?v=6100">
 <link rel="preload" href="./fonts/Readex-arabic.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="./fonts/NotoNaskh-arabic.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="./app.bef42c395a.js" as="script">
+<link rel="preload" href="./app.d60819061b.js" as="script">
 <style>
 /* t615: public welcome only. No game, lesson or tutor styles. */
 @font-face{font-family:'El Messiri';src:url('./fonts/ElMessiri-500-arabic.woff2') format('woff2');font-weight:500 700;font-style:normal;font-display:swap;unicode-range:U+0600-06FF,U+0750-077F,U+0870-088E,U+0890-0891,U+0897-08E1,U+08E3-08FF,U+200C-200E,U+2010-2011,U+204F,U+2E41,U+FB50-FDFF,U+FE70-FE74,U+FE76-FEFC}
@@ -54,6 +54,12 @@ body{padding:max(16px,env(safe-area-inset-top)) 18px 24px;display:flex;flex-dire
 .gate-load{text-align:center;padding:40px 16px}
 .gate-load p{font-size:1.1rem}
 .hidden{display:none!important}
+.g-pick-h{margin:4px 0 6px;font-weight:700;text-align:center}
+.g-pick{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:6px 0}
+.g-pick .g-yr{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:56px;padding:6px 8px}
+.g-pick .g-yr:last-child:nth-child(odd){grid-column:1/-1}
+.g-pick .g-yr .en{font-size:.8em;font-weight:600;color:#35566a}
+.g-actions .hidden,.gate-actions .hidden{display:none!important}
 
 </style>
 </head>
@@ -61,13 +67,13 @@ body{padding:max(16px,env(safe-area-inset-top)) 18px 24px;display:flex;flex-dire
 <div id="gate">
   <div class="gate-card" id="gate-welcome">
     <img class="gate-falcon" src="./icon-512.png?v=6100" width="160" height="160" alt="">
-    <h1 lang="ar">صقر</h1>
+    <h1 lang="ar">صَقْر</h1>
     <p class="gate-line" lang="ar">أَنَا صَقْر! <span class="en" lang="en">I'm Sakr</span></p>
     <p class="gate-tag" lang="ar">يَلَّا نِتْعَلَّم وِنِلْعَب وِنِنْطِلِق <span class="en en-block" lang="en">Let's learn, play and soar</span></p>
     <p class="gate-err hidden" id="gate-welcome-err" role="alert"></p>
     <div class="gate-actions">
-      <button type="button" class="g-btn gold" data-gate="free">اِبْدَأْ مَجَّانًا <span class="en">Try free</span></button>
-      <button type="button" class="g-btn soft" data-gate="signup">سَجِّلْ <span class="en">Sign up</span></button>
+      <button type="button" class="g-btn gold" data-gate="signup">سَجِّلْ مَجَّانًا <span class="en">Sign up free</span></button>
+      <button type="button" class="g-btn soft" data-gate="free">شَاهِدِ التَّطْبِيقَ <span class="en">See the app</span></button>
       <button type="button" class="g-link" data-gate="login">لَدَيَّ حِسَابٌ: تَسْجِيلُ الدُّخُولِ <span class="en">I have an account</span></button>
     </div>
   </div>
@@ -111,6 +117,6 @@ body{padding:max(16px,env(safe-area-inset-top)) 18px 24px;display:flex;flex-dire
 </div>
 
 <noscript><p style="padding:20px;text-align:center">Please turn on JavaScript to use Sakr.</p></noscript>
-<script defer src="./app.bef42c395a.js"></script>
+<script defer src="./app.d60819061b.js"></script>
 </body>
 </html>
