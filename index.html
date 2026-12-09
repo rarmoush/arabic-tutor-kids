@@ -15,10 +15,11 @@
 <meta property="og:title" content="صقر · Sakr">
 <meta name="description" content="Sakr is an Arabic learning app for children and families.">
 <title>صقر · Sakr</title>
-<link rel="manifest" href="./manifest.webmanifest?v=6100">
+<meta name="apple-mobile-web-app-title" content="Sakr">
+<link rel="manifest" href="./manifest.webmanifest?v=6500">
 <link rel="preload" href="./fonts/Readex-arabic.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="./fonts/NotoNaskh-arabic.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="./app.5b24a2fba2.js" as="script">
+<link rel="preload" href="./app.48a80bbe8e.js" as="script">
 <style>
 /* t615: public welcome only. No game, lesson or tutor styles. */
 @font-face{font-family:'El Messiri';src:url('./fonts/ElMessiri-500-arabic.woff2') format('woff2');font-weight:500 700;font-style:normal;font-display:swap;unicode-range:U+0600-06FF,U+0750-077F,U+0870-088E,U+0890-0891,U+0897-08E1,U+08E3-08FF,U+200C-200E,U+2010-2011,U+204F,U+2E41,U+FB50-FDFF,U+FE70-FE74,U+FE76-FEFC}
@@ -34,6 +35,10 @@ body{padding:max(16px,env(safe-area-inset-top)) 18px 24px;display:flex;flex-dire
 .gate-card h1{font-family:'El Messiri',sans-serif;font-weight:700;font-size:2rem;margin:.1em 0 .2em;color:var(--ink)}
 .gate-line{font-size:1.15rem;margin:0 0 6px}
 .gate-tag{margin:0 0 18px;opacity:.9}
+.gate-head{font-family:'El Messiri','Noto Naskh Arabic',sans-serif;font-size:1.3rem;font-weight:700;line-height:1.55;margin:0 0 8px;color:var(--ink)}
+.gate-head .en{font-family:'Readex Pro',system-ui,sans-serif;font-size:.78rem;font-weight:500;line-height:1.4;margin-top:4px}
+.gate-sub{font-size:.9rem;line-height:1.6;margin:0 0 16px;color:#35566a}
+.gate-sub .en{font-size:.78rem;margin-top:2px}
 .en{font-size:.8em;opacity:.8;font-weight:500}
 .en-block{display:block;margin-top:2px}
 .gate-actions{display:flex;flex-direction:column;gap:12px}
@@ -50,7 +55,8 @@ body{padding:max(16px,env(safe-area-inset-top)) 18px 24px;display:flex;flex-dire
 .gate-check input{margin-top:4px;flex:none}
 .gate-err{color:#9b1c1c;background:#ffe8e8;border-radius:12px;padding:8px 12px;margin:0;font-size:.95rem}
 .gate-legal{margin-top:18px;text-align:center;font-size:.9rem}
-.gate-legal a{color:#0b5cad;font-weight:600;margin:0 8px}
+.gate-legal{display:flex;flex-wrap:wrap;justify-content:center;gap:2px 4px}
+.gate-legal a{color:#0b5cad;font-weight:600;margin:0 8px;min-height:32px;display:inline-flex;align-items:center;gap:4px}
 .gate-load{text-align:center;padding:40px 16px}
 .gate-load p{font-size:1.1rem}
 .hidden{display:none!important}
@@ -68,8 +74,8 @@ body{padding:max(16px,env(safe-area-inset-top)) 18px 24px;display:flex;flex-dire
   <div class="gate-card" id="gate-welcome">
     <img class="gate-falcon" src="./icon-512.png?v=6100" width="160" height="160" alt="">
     <h1 lang="ar">صَقْر</h1>
-    <p class="gate-line" lang="ar">أَنَا صَقْر! <span class="en" lang="en">I'm Sakr</span></p>
-    <p class="gate-tag" lang="ar">يَلَّا نِتْعَلَّم وِنِلْعَب وِنِنْطِلِق <span class="en en-block" lang="en">Let's learn, play and soar</span></p>
+    <p class="gate-head" lang="ar">صَقْر يُكَلِّمُ طِفْلَكُمْ بِلَهْجَتِهِ، وَيُعَلِّمُهُ الفُصْحَى <span class="en en-block" lang="en">An Arabic tutor that talks with your child in their dialect and teaches Fusha</span></p>
+    <p class="gate-sub" lang="ar">مِنْ ٣ إِلَى ١٨ سَنَةً · دُرُوسٌ لِكُلِّ سَنَةٍ دِرَاسِيَّةٍ · مُسَاعَدَةٌ فِي الوَاجِبِ <span class="en en-block" lang="en">Ages 3–18 · lessons for every school year · homework help</span></p>
     <p class="gate-err hidden" id="gate-welcome-err" role="alert"></p>
     <div class="gate-actions">
       <button type="button" class="g-btn gold" data-gate="signup">سَجِّلْ مَجَّانًا <span class="en">Sign up free</span></button>
@@ -113,10 +119,10 @@ body{padding:max(16px,env(safe-area-inset-top)) 18px 24px;display:flex;flex-dire
     <img class="gate-falcon" src="./icon-512.png?v=6100" width="120" height="120" alt="">
     <p lang="ar">جَارِي التَّحْمِيل… <span class="en en-block">Loading…</span></p>
   </div>
-  <p class="gate-legal" lang="ar"><a href="./privacy/">سِيَاسَةُ الخُصُوصِيَّة <span class="en">Privacy</span></a><a href="./terms/">الشُّرُوط <span class="en">Terms</span></a></p>
+  <p class="gate-legal" lang="ar"><a href="./privacy/">سِيَاسَةُ الخُصُوصِيَّة <span class="en">Privacy</span></a><a href="./terms/">الشُّرُوط <span class="en">Terms</span></a><a href="mailto:hello@meetsakr.com">الدَّعْم <span class="en">Support</span> <bdi dir="ltr">hello@meetsakr.com</bdi></a></p>
 </div>
 
 <noscript><p style="padding:20px;text-align:center">Please turn on JavaScript to use Sakr.</p></noscript>
-<script defer src="./app.5b24a2fba2.js"></script>
+<script defer src="./app.48a80bbe8e.js"></script>
 </body>
 </html>
