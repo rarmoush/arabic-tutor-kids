@@ -19,7 +19,7 @@
 <link rel="manifest" href="./manifest.webmanifest?v=6500">
 <link rel="preload" href="./fonts/Readex-arabic.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="./fonts/NotoNaskh-arabic.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="./app.96c56c9939.js" as="script">
+<link rel="preload" href="./app.d59ac47494.js" as="script">
 <style>
 /* t615: public welcome only. No game, lesson or tutor styles. */
 @font-face{font-family:'El Messiri';src:url('./fonts/ElMessiri-500-arabic.woff2') format('woff2');font-weight:500 700;font-style:normal;font-display:swap;unicode-range:U+0600-06FF,U+0750-077F,U+0870-088E,U+0890-0891,U+0897-08E1,U+08E3-08FF,U+200C-200E,U+2010-2011,U+204F,U+2E41,U+FB50-FDFF,U+FE70-FE74,U+FE76-FEFC}
@@ -67,6 +67,54 @@ body{padding:max(16px,env(safe-area-inset-top)) 18px 24px;display:flex;flex-dire
 .g-pick .g-yr .en{font-size:.8em;font-weight:600;color:#35566a}
 .g-actions .hidden,.gate-actions .hidden{display:none!important}
 
+/* t629: the first page tells what Sakr is (story below the welcome card): calm, Arabic first, English lines, phone first */
+html{scroll-behavior:smooth}
+.g-how{display:block;text-decoration:none;text-align:center}
+.g-stats{list-style:none;display:flex;flex-wrap:wrap;justify-content:center;gap:8px;padding:0;margin:16px 0 0}
+.g-stats li{background:#eef7f6;border-radius:14px;padding:8px 10px;min-width:30%;flex:1}
+.g-stats b{display:block;font-family:'El Messiri',sans-serif;font-size:.98rem}
+.g-stats .en{display:block;font-size:.72rem}
+#gate-more{margin-top:18px}
+.gm-bar{position:sticky;top:0;z-index:5;display:flex;align-items:center;justify-content:space-between;gap:10px;background:rgba(251,244,230,.95);backdrop-filter:blur(6px);padding:8px 4px;border-bottom:1px solid #eadfc4}
+.gm-bar b{font-family:'El Messiri',sans-serif;font-size:1.3rem}
+.g-btn.gm-small{width:auto;min-height:44px;font-size:.95rem;padding:6px 14px;border-radius:14px}
+.gm-band{background:var(--teal);color:#fff;border-radius:22px;padding:18px 16px;margin:14px 0}
+.gm-band p{margin:0 0 10px;line-height:1.7}.gm-band .en{color:#e6f6f4;opacity:1}
+.gm-chips{list-style:none;display:flex;flex-wrap:wrap;gap:8px;padding:0;margin:0}
+.gm-chips li{background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.35);border-radius:999px;padding:6px 12px;font-size:.9rem}
+.gm-sec{background:var(--card);border-radius:24px;padding:22px 18px;margin:14px 0;box-shadow:0 6px 18px rgba(60,40,0,.06);scroll-margin-top:70px}
+.gm-kick{display:inline-block;background:#fff1c2;color:#7a5600;border-radius:999px;padding:4px 12px;font-weight:700;font-size:.85rem;margin:0 0 8px}
+.gm-kick .en{display:inline;margin-inline-start:4px}
+.gm-sec h2,.gm-end h2{font-family:'El Messiri',sans-serif;font-size:1.35rem;line-height:1.5;margin:0 0 14px}
+.gm-sec h2 .en,.gm-end h2 .en{font-family:'Readex Pro',system-ui,sans-serif;font-size:.8rem;font-weight:500}
+.gm-steps{list-style:none;padding:0;margin:0;display:grid;gap:14px}
+.gm-steps li{display:flex;gap:12px;align-items:flex-start}
+.gm-steps i{flex:none;width:40px;height:40px;border-radius:50%;background:var(--gold);display:flex;align-items:center;justify-content:center;font-style:normal;font-weight:700;font-size:1.1rem}
+.gm-steps h3,.gm-card h3{margin:0 0 4px;font-size:1.05rem;font-family:'El Messiri',sans-serif}
+.gm-steps h3 .en,.gm-card h3 .en{font-family:'Readex Pro',system-ui,sans-serif;font-size:.75rem}
+.gm-steps p,.gm-card p{margin:0;line-height:1.7;font-size:.95rem;color:#35566a}
+.gm-phone{margin:22px auto 4px;width:260px;max-width:100%;background:#14324a;border-radius:36px;padding:12px;box-shadow:0 14px 30px rgba(20,50,74,.22)}
+.gm-screen{background:linear-gradient(180deg,#fffdf6,#eef7f6);border-radius:26px;padding:14px 12px;display:flex;flex-direction:column;gap:8px;font-size:.9rem}
+.gm-screen p{margin:0}
+.gm-top{display:flex;align-items:center;gap:6px;font-weight:700;color:var(--teal)}.gm-top .en{margin-inline-start:auto}
+.gm-say,.gm-ask{background:#fff;border-radius:14px 14px 4px 14px;padding:8px 10px;box-shadow:0 2px 6px rgba(0,0,0,.05)}
+.gm-fu{background:#fff8e1;border:1px solid #f0dc9a;border-radius:12px;padding:8px 10px;font-family:'Noto Naskh Arabic',serif;font-size:1.05rem;font-weight:700}
+.gm-hint{background:#eef7f6;border-radius:12px;padding:6px 10px;color:#1b5e5a}
+.gm-chip-row{display:flex;gap:6px;justify-content:flex-start}.gm-chip-row span{border:1.5px solid var(--teal);color:var(--teal);border-radius:999px;padding:4px 10px;font-weight:700;font-size:.82rem}
+.gm-screen .en{font-size:.72rem}
+.gm-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.gm-card{background:#fff;border:1px solid #efe6d2;border-radius:18px;padding:14px 12px}
+.gm-ic{font-size:1.6rem;display:block;margin-bottom:4px}
+.gm-dia li{background:#eef7f6;border-color:#cfe7e4;color:var(--ink)}
+.gm-note{margin:14px 0 0;line-height:1.7;color:#35566a}
+.gm-list{margin:0;padding-inline-start:20px;display:grid;gap:10px;line-height:1.7}
+.gm-end{text-align:center;display:flex;flex-direction:column;gap:12px;padding:18px 4px 6px}
+@media (max-width:360px){.gm-grid{grid-template-columns:1fr}}
+/* t629: English lines keep their punctuation at the end inside Arabic text */
+#gate .en{unicode-bidi:isolate}
+#gate-more .en-block,#gate-more .gm-list .en{text-align:right}
+.gm-bar{box-shadow:0 4px 10px rgba(60,40,0,.06);border-radius:0 0 14px 14px}
+
 </style>
 </head>
 <body>
@@ -74,14 +122,80 @@ body{padding:max(16px,env(safe-area-inset-top)) 18px 24px;display:flex;flex-dire
   <div class="gate-card" id="gate-welcome">
     <img class="gate-falcon" src="./icon-512.png?v=6100" width="160" height="160" alt="">
     <h1 lang="ar">صَقْر</h1>
-    <p class="gate-head" lang="ar">صَقْر يُكَلِّمُ طِفْلَكُمْ بِلَهْجَتِهِ، وَيُعَلِّمُهُ الفُصْحَى <span class="en en-block" lang="en">An Arabic tutor that talks with your child in their dialect and teaches Fusha</span></p>
-    <p class="gate-sub" lang="ar">مِنْ ٣ إِلَى ١٨ سَنَةً · دُرُوسٌ لِكُلِّ سَنَةٍ دِرَاسِيَّةٍ · مُسَاعَدَةٌ فِي الوَاجِبِ <span class="en en-block" lang="en">Ages 3–18 · lessons for every school year · homework help</span></p>
+    <p class="gate-head" lang="ar">طِفْلُكُمْ يَفْهَمُ العَرَبِيَّةَ فِي البَيْتِ… وَتَصْعُبُ عَلَيْهِ عَرَبِيَّةُ المَدْرَسَةِ؟ <span class="en en-block" lang="en" dir="ltr">Your child understands Arabic at home, but school Arabic is hard?</span></p>
+    <p class="gate-sub" lang="ar">صَقْر مُعَلِّمٌ ذَكِيٌّ يُكَلِّمُ طِفْلَكُمْ بِلَهْجَتِهِ، وَيُعَلِّمُهُ القِرَاءَةَ وَالكِتَابَةَ بِالفُصْحَى حَسَبَ مِنْهَاجِ الإِمَارَاتِ. <span class="en en-block" lang="en" dir="ltr">Sakr is an AI tutor that talks with your child in their own dialect and teaches reading and writing in Fusha, following the UAE curriculum.</span></p>
     <p class="gate-err hidden" id="gate-welcome-err" role="alert"></p>
     <div class="gate-actions">
       <button type="button" class="g-btn gold" data-gate="signup">سَجِّلْ مَجَّانًا <span class="en">Sign up free</span></button>
       <button type="button" class="g-btn soft" data-gate="free">شَاهِدِ التَّطْبِيقَ <span class="en">See the app</span></button>
       <button type="button" class="g-link" data-gate="login">لَدَيَّ حِسَابٌ: تَسْجِيلُ الدُّخُولِ <span class="en">I have an account</span></button>
+      <a class="g-link g-how" href="#journey">كَيْفَ يَعْمَلُ صَقْر؟ ↓ <span class="en">See how it works</span></a>
     </div>
+    <ul class="g-stats" lang="ar">
+      <li><b>٣–١٨ سَنَةً</b><span class="en">Ages 3–18</span></li>
+      <li><b>٧ لَهَجَاتٍ</b><span class="en">7 dialects</span></li>
+      <li><b>مِنْهَاجُ الإِمَارَاتِ</b><span class="en">UAE MoE curriculum</span></li>
+    </ul>
+  </div>
+  <div id="gate-more" lang="ar">
+    <div class="gm-bar"><b>صَقْر</b><button type="button" class="g-btn gold gm-small" data-gate="signup">سَجِّلْ مَجَّانًا <span class="en">Sign up free</span></button></div>
+    <section class="gm-band">
+      <p><b>لِلْوَالِدَيْنِ:</b> تَقْرِيرٌ بِمُسْتَوَى السَّنَةِ، وَفَحْصٌ لِلْقِرَاءَةِ، وَمُتَابَعَةٌ لِلتَّقَدُّمِ. <span class="en en-block" lang="en" dir="ltr">For parents: a year-level report, a reading check and progress over time.</span></p>
+      <ul class="gm-chips"><li>تَقْرِيرٌ لِلْوَالِدَيْنِ <span class="en">Parent report</span></li><li>آمِنٌ وَبِلَا إِعْلَانَاتٍ <span class="en">Safe, no ads</span></li><li>عَلَى الهَاتِفِ <span class="en">On any phone</span></li></ul>
+    </section>
+    <section id="journey" class="gm-sec">
+      <p class="gm-kick">كَيْفَ يَعْمَلُ؟ <span class="en">How it works</span></p>
+      <h2>مِنْ «أَفْهَمُ وَلَا أَقْرَأُ» إِلَى القِرَاءَةِ وَالكِتَابَةِ بِثِقَةٍ <span class="en en-block" lang="en" dir="ltr">From “I understand but can't read” to reading and writing with confidence, in 4 steps</span></h2>
+      <ol class="gm-steps">
+        <li><i>١</i><div><h3>اِخْتَارُوا العُمُرَ وَاللَّهْجَةَ <span class="en en-block" lang="en" dir="ltr">Pick the age and dialect</span></h3><p>مِنَ الرَّوْضَةِ إِلَى الصَّفِّ الثَّانِي عَشَرَ، بِلَهْجَةِ البَيْتِ. <span class="en en-block" lang="en" dir="ltr">From KG to Grade 12, in your home dialect.</span></p></div></li>
+        <li><i>٢</i><div><h3>صَقْر يُكَلِّمُ طِفْلَكُمْ <span class="en en-block" lang="en" dir="ltr">Sakr talks with your child</span></h3><p>بِلَهْجَتِهِ، وَبِصِيَغِ الوَلَدِ أَوِ البِنْتِ الصَّحِيحَةِ. <span class="en en-block" lang="en" dir="ltr">In their dialect, with the right boy or girl forms.</span></p></div></li>
+        <li><i>٣</i><div><h3>دُرُوسٌ لِسَنَتِهِ الدِّرَاسِيَّةِ <span class="en en-block" lang="en" dir="ltr">Lessons for their school year</span></h3><p>قِرَاءَةٌ وَكِتَابَةٌ وَقَوَاعِدُ بِالفُصْحَى، بِصَوْتٍ وَاضِحٍ. <span class="en en-block" lang="en" dir="ltr">Reading, writing and grammar in Fusha, with a clear voice.</span></p></div></li>
+        <li><i>٤</i><div><h3>مُسَاعَدَةٌ فِي الوَاجِبِ <span class="en en-block" lang="en" dir="ltr">Homework help</span></h3><p>صَوِّرُوا الوَرَقَةَ: يَقْرَؤُهَا صَقْر، وَيُرْشِدُ خُطْوَةً خُطْوَةً، وَلَا يُعْطِي الجَوَابَ. <span class="en en-block" lang="en" dir="ltr">Photograph the sheet: Sakr reads it and guides step by step, without giving the answer.</span></p></div></li>
+      </ol>
+      <div class="gm-phone" aria-label="مِثَالٌ مِنَ التَّطْبِيقِ · Example from the app">
+        <div class="gm-screen">
+          <p class="gm-top"><img src="./icon-512.png?v=6100" width="28" height="28" alt=""> الوَاجِبُ <span class="en">Homework</span></p>
+          <p class="gm-say">قَرَيْت وَرَقْتَك. خَلْنَا نِبْدَا بْأَوَّل سُؤَال: <span class="en en-block" lang="en" dir="ltr">I read your sheet. Let's start with the first question:</span></p>
+          <p class="gm-fu">لِمَاذَا ذَهَبَتِ العَائِلَةُ إِلَى البَحْرِ؟ <span class="en en-block" lang="en" dir="ltr">Why did the family go to the sea?</span></p>
+          <p class="gm-hint">اِرْجِعْ إِلَى الجُمْلَةِ الأُولَى فِي النَّصِّ. <span class="en en-block" lang="en" dir="ltr">Go back to the first sentence of the text.</span></p>
+          <p class="gm-ask">شُو تِتْوَقَّع الجَوَاب؟ قُول لِي وَلَو كِلْمَة. <span class="en en-block" lang="en" dir="ltr">What do you think the answer is? Even one word.</span></p>
+          <div class="gm-chip-row"><span>مَا أَعْرِف</span><span>اِشْرَحْ لِي</span></div>
+        </div>
+      </div>
+    </section>
+    <section id="features" class="gm-sec">
+      <p class="gm-kick">المِيزَاتُ <span class="en">Features</span></p>
+      <h2>كُلُّ مَا يَحْتَاجُهُ طِفْلُكُمْ فِي العَرَبِيَّةِ <span class="en en-block" lang="en" dir="ltr">Everything your child needs in Arabic</span></h2>
+      <div class="gm-grid">
+        <div class="gm-card"><span class="gm-ic" aria-hidden="true">🗣️</span><h3>يَتَكَلَّمُ وَيَسْمَعُ <span class="en en-block" lang="en" dir="ltr">Talks and listens</span></h3><p>مُحَادَثَةٌ بِالصَّوْتِ بِلَهْجَةِ الطِّفْلِ. <span class="en en-block" lang="en" dir="ltr">Voice conversation in the child's dialect.</span></p></div>
+        <div class="gm-card"><span class="gm-ic" aria-hidden="true">🇦🇪</span><h3>مِنْهَاجُ الإِمَارَاتِ <span class="en en-block" lang="en" dir="ltr">UAE curriculum</span></h3><p>العَرَبِيَّةُ لِلنَّاطِقِينَ بِهَا وَلِغَيْرِ النَّاطِقِينَ بِهَا. <span class="en en-block" lang="en" dir="ltr">Arabic A for native speakers and Arabic B for learners.</span></p></div>
+        <div class="gm-card"><span class="gm-ic" aria-hidden="true">📷</span><h3>الوَاجِبُ بِصُورَةٍ <span class="en en-block" lang="en" dir="ltr">Homework from a photo</span></h3><p>صُورَةٌ أَوْ مَلَفٌّ، وَإِرْشَادٌ بِلَا أَجْوِبَةٍ جَاهِزَةٍ. <span class="en en-block" lang="en" dir="ltr">A photo or a file, and guidance without ready answers.</span></p></div>
+        <div class="gm-card"><span class="gm-ic" aria-hidden="true">📖</span><h3>فَحْصُ القِرَاءَةِ <span class="en en-block" lang="en" dir="ltr">Reading check</span></h3><p>يَعْرِفُ مُسْتَوَى القِرَاءَةِ، وَيُعَادُ كُلَّ فَصْلٍ. <span class="en en-block" lang="en" dir="ltr">Finds the reading level; repeat it each term.</span></p></div>
+        <div class="gm-card"><span class="gm-ic" aria-hidden="true">🎲</span><h3>قِصَصٌ وَأَلْعَابٌ <span class="en en-block" lang="en" dir="ltr">Stories and games</span></h3><p>قِصَصٌ مَسْمُوعَةٌ وَأَلْعَابُ كَلِمَاتٍ. <span class="en en-block" lang="en" dir="ltr">Read-along stories and word games.</span></p></div>
+        <div class="gm-card"><span class="gm-ic" aria-hidden="true">✍️</span><h3>كِتَابَةُ الحُرُوفِ <span class="en en-block" lang="en" dir="ltr">Writing letters</span></h3><p>تَتَبُّعُ الحُرُوفِ وَمُقَارَنَتُهَا بِالنَّمُوذَجِ. <span class="en en-block" lang="en" dir="ltr">Trace letters and compare with the model.</span></p></div>
+      </div>
+    </section>
+    <section id="dialects" class="gm-sec">
+      <p class="gm-kick">اللَّهَجَاتُ <span class="en">Dialects</span></p>
+      <h2>عَرَبِيَّةُ بَيْتِكُمْ <span class="en en-block" lang="en" dir="ltr">Your family's Arabic</span></h2>
+      <ul class="gm-chips gm-dia"><li>إِمَارَاتِيّ <span class="en">Emirati</span></li><li>سُعُودِيّ <span class="en">Saudi</span></li><li>لُبْنَانِيّ <span class="en">Lebanese</span></li><li>سُورِيّ <span class="en">Syrian</span></li><li>أُرْدُنِيّ <span class="en">Jordanian</span></li><li>مِصْرِيّ <span class="en">Egyptian</span></li><li>فُصْحَى <span class="en">Fusha</span></li></ul>
+      <p class="gm-note">الكَلَامُ بِلَهْجَةِ البَيْتِ، وَالقِرَاءَةُ وَالكِتَابَةُ دَائِمًا بِالفُصْحَى. <span class="en en-block" lang="en" dir="ltr">Talk in the home dialect; reading and writing are always in Fusha.</span></p>
+    </section>
+    <section id="safety" class="gm-sec">
+      <p class="gm-kick">الأَمَانُ <span class="en">Safety</span></p>
+      <h2>آمِنٌ لِلْأَطْفَالِ <span class="en en-block" lang="en" dir="ltr">Safe for children</span></h2>
+      <ul class="gm-list">
+        <li>حِسَابُ العَائِلَةِ بِيَدِ الوَالِدَيْنِ. <span class="en en-block" lang="en" dir="ltr">The family account belongs to the parents.</span></li>
+        <li>التَّسْجِيلَاتُ وَالمُلَاحَظَاتُ تَبْقَى عَلَى الجِهَازِ. <span class="en en-block" lang="en" dir="ltr">Recordings and comments stay on the device.</span></li>
+        <li>لَا أَسْمَاءَ لِلْأَطْفَالِ فِي أَيِّ مَكَانٍ عَامٍّ. <span class="en en-block" lang="en" dir="ltr">Children's names never appear anywhere public.</span></li>
+        <li>بِلَا إِعْلَانَاتٍ. <span class="en en-block" lang="en" dir="ltr">No ads.</span></li>
+      </ul>
+    </section>
+    <section class="gm-end">
+      <h2>جَرِّبُوا صَقْرًا اليَوْمَ <span class="en en-block" lang="en" dir="ltr">Try Sakr today</span></h2>
+      <button type="button" class="g-btn gold" data-gate="signup">سَجِّلْ مَجَّانًا <span class="en">Sign up free</span></button>
+      <button type="button" class="g-btn soft" data-gate-top="free">شَاهِدِ التَّطْبِيقَ <span class="en">See the app</span></button>
+    </section>
   </div>
   <div class="gate-card hidden" id="gate-login">
     <form class="gate-form" id="gate-login-form">
@@ -123,6 +237,6 @@ body{padding:max(16px,env(safe-area-inset-top)) 18px 24px;display:flex;flex-dire
 </div>
 
 <noscript><p style="padding:20px;text-align:center">Please turn on JavaScript to use Sakr.</p></noscript>
-<script defer src="./app.96c56c9939.js"></script>
+<script defer src="./app.d59ac47494.js"></script>
 </body>
 </html>
