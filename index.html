@@ -19,7 +19,7 @@
 <link rel="manifest" href="./manifest.webmanifest?v=6500">
 <link rel="preload" href="./fonts/Readex-arabic.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="./fonts/NotoNaskh-arabic.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="./app.f19efead84.js" as="script">
+<link rel="preload" href="./app.81b33c7718.js" as="script">
 <style>
 /* t615: public welcome only. No game, lesson or tutor styles. */
 @font-face{font-family:'El Messiri';src:url('./fonts/ElMessiri-500-arabic.woff2') format('woff2');font-weight:500 700;font-style:normal;font-display:swap;unicode-range:U+0600-06FF,U+0750-077F,U+0870-088E,U+0890-0891,U+0897-08E1,U+08E3-08FF,U+200C-200E,U+2010-2011,U+204F,U+2E41,U+FB50-FDFF,U+FE70-FE74,U+FE76-FEFC}
@@ -39,6 +39,8 @@ body{padding:max(16px,env(safe-area-inset-top)) 18px 24px;display:flex;flex-dire
 .gate-head .en{font-family:'Readex Pro',system-ui,sans-serif;font-size:.78rem;font-weight:500;line-height:1.4;margin-top:4px}
 .gate-sub{font-size:.9rem;line-height:1.6;margin:0 0 16px;color:#35566a}
 .gate-sub .en{font-size:.78rem;margin-top:2px}
+.gate-gap{margin-bottom:10px;color:#4a6577}
+.gate-core{font-weight:600;color:#1f3e52;margin-bottom:8px}
 .en{font-size:.8em;opacity:.8;font-weight:500}
 .en-block{display:block;margin-top:2px}
 .gate-actions{display:flex;flex-direction:column;gap:12px}
@@ -122,8 +124,10 @@ html{scroll-behavior:smooth}
   <div class="gate-card" id="gate-welcome">
     <img class="gate-falcon" src="./icon-512.png?v=6100" width="160" height="160" alt="">
     <h1 lang="ar">صَقْر</h1>
-    <p class="gate-head" lang="ar">طِفْلُكُمْ يَفْهَمُ العَرَبِيَّةَ فِي البَيْتِ… وَتَصْعُبُ عَلَيْهِ عَرَبِيَّةُ المَدْرَسَةِ؟ <span class="en en-block" lang="en" dir="ltr">Your child understands Arabic at home, but school Arabic is hard?</span></p>
-    <p class="gate-sub" lang="ar">صَقْر مُعَلِّمٌ ذَكِيٌّ يُكَلِّمُ طِفْلَكُمْ بِلَهْجَتِهِ، وَيُعَلِّمُهُ القِرَاءَةَ وَالكِتَابَةَ بِالفُصْحَى حَسَبَ مِنْهَاجِ الإِمَارَاتِ. <span class="en en-block" lang="en" dir="ltr">Sakr is an AI tutor that talks with your child in their own dialect and teaches reading and writing in Fusha, following the UAE curriculum.</span></p>
+    <p class="gate-head" lang="ar">مُعَلِّمُ العَرَبِيَّةِ بِالذَّكَاءِ الاصْطِنَاعِيِّ لِلْأَطْفَالِ <span class="en en-block" lang="en" dir="ltr">The AI Arabic tutor for kids</span></p>
+    <p class="gate-sub gate-core" lang="ar">يُسَاعِدُ صَقْر طِفْلَكُمْ فِي وَاجِبِ العَرَبِيِّ فِي البَيْتِ، وَيَصِلُ بَيْنَ العَرَبِيَّةِ الَّتِي يَتَكَلَّمُهَا وَالعَرَبِيَّةِ الَّتِي يَتَعَلَّمُهَا. <span class="en en-block" lang="en" dir="ltr">Sakr helps your child with Arabic homework at home, and bridges the gap between the Arabic they speak and the Arabic they learn.</span></p>
+    <p class="gate-sub gate-gap" lang="ar">حِصَّةُ العَرَبِيَّةِ فِي المَدْرَسَةِ سَاعَةٌ تَقْرِيبًا فِي اليَوْمِ، وَفِي البَيْتِ لَا تَدْرِيبَ. فَيَتَأَخَّرُ الطِّفْلُ عَمَّا تَطْلُبُهُ المَدْرَسَةُ، وَيَدْفَعُ الأَهْلُ لِمُدَرِّسٍ خُصُوصِيٍّ لِإِنْجَازِ الوَاجِبِ. <span class="en en-block" lang="en" dir="ltr">School gives about an hour of Arabic a day, and there's no practice at home. Children fall behind what school expects, and parents pay tutors to get the homework done.</span></p>
+    <p class="gate-sub" lang="ar">تَدْرِيبٌ يَوْمِيٌّ حَسَبَ مِنْهَاجِ وِزَارَةِ التَّرْبِيَةِ وَالتَّعْلِيمِ: يُكَلِّمُ طِفْلَكُمْ بِلَهْجَتِهِ، وَالقِرَاءَةُ وَالكِتَابَةُ بِالفُصْحَى. يُكْمِلُ المَدْرَسَةَ وَلَا يَحِلُّ مَحَلَّهَا. <span class="en en-block" lang="en" dir="ltr">Daily practice following the UAE Ministry of Education curriculum: Sakr talks with your child in their own dialect, and reading and writing are in Fusha. He works alongside school, not instead of it.</span></p>
     <p class="gate-err hidden" id="gate-welcome-err" role="alert"></p>
     <div class="gate-actions">
       <button type="button" class="g-btn gold" data-gate="signup">سَجِّلْ مَجَّانًا <span class="en">Sign up free</span></button>
@@ -237,6 +241,6 @@ html{scroll-behavior:smooth}
 </div>
 
 <noscript><p style="padding:20px;text-align:center">Please turn on JavaScript to use Sakr.</p></noscript>
-<script defer src="./app.f19efead84.js"></script>
+<script defer src="./app.81b33c7718.js"></script>
 </body>
 </html>
