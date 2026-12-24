@@ -19,7 +19,7 @@
 <link rel="manifest" href="./manifest.webmanifest?v=6500">
 <link rel="preload" href="./fonts/Readex-arabic.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="./fonts/NotoNaskh-arabic.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="./app.75142cb3b3.js" as="script">
+<link rel="preload" href="./app.fe965d1f01.js" as="script">
 <style>
 /* t615: public welcome only. No game, lesson or tutor styles. */
 @font-face{font-family:'El Messiri';src:url('./fonts/ElMessiri-500-arabic.woff2') format('woff2');font-weight:500 700;font-style:normal;font-display:swap;unicode-range:U+0600-06FF,U+0750-077F,U+0870-088E,U+0890-0891,U+0897-08E1,U+08E3-08FF,U+200C-200E,U+2010-2011,U+204F,U+2E41,U+FB50-FDFF,U+FE70-FE74,U+FE76-FEFC}
@@ -52,7 +52,7 @@ body{padding:max(16px,env(safe-area-inset-top)) 18px 24px;display:flex;flex-dire
 .gate-form{display:flex;flex-direction:column;gap:12px;text-align:start}
 .gate-form h2{font-family:'El Messiri',sans-serif;text-align:center;margin:0 0 4px}
 .gate-form label{display:flex;flex-direction:column;gap:4px;font-weight:600;font-size:.95rem}
-.gate-form input[type=email],.gate-form input[type=password]{min-height:48px;border:2px solid #e6dcc8;border-radius:14px;padding:8px 12px;font:inherit;background:#fff}
+.gate-form input[type=email],.gate-form input[type=password],.gate-form input[type=text]{min-height:48px;border:2px solid #e6dcc8;border-radius:14px;padding:8px 12px;font:inherit;background:#fff}
 .gate-check{flex-direction:row;align-items:flex-start;gap:10px;font-weight:500;font-size:.9rem}
 .gate-check input{margin-top:4px;flex:none}
 .gate-err{color:#9b1c1c;background:#ffe8e8;border-radius:12px;padding:8px 12px;margin:0;font-size:.95rem}
@@ -117,6 +117,10 @@ html{scroll-behavior:smooth}
 #gate-more .en-block,#gate-more .gm-list .en{text-align:right}
 .gm-bar{box-shadow:0 4px 10px rgba(60,40,0,.06);border-radius:0 0 14px 14px}
 
+[id^=gate-] .en{direction:ltr}
+/* t642: while sign-up is closed the page offers the waiting list; the server says when it is open */
+.w-open{display:none!important}#gate.open .w-open{display:revert!important}#gate.open .g-btn.w-open{display:block!important}#gate.open .w-closed{display:none!important}
+
 </style>
 </head>
 <body>
@@ -125,13 +129,14 @@ html{scroll-behavior:smooth}
     <img class="gate-falcon" src="./icon-512.png?v=6100" width="160" height="160" alt="">
     <h1 lang="ar">صَقْر</h1>
     <p class="gate-head" lang="ar">مُعَلِّمُ العَرَبِيَّةِ بِالذَّكَاءِ الاصْطِنَاعِيِّ لِلْأَطْفَالِ <span class="en en-block" lang="en" dir="ltr">The AI Arabic tutor for kids</span></p>
+    <p class="gate-sub gate-13"><b>المحادثة ومساعدة الواجب حاليًّا لعمر ١٣+ فقط. <span class="en en-block">Chat and homework help (with photos) are 13+ for now.</span></b></p>
     <p class="gate-sub gate-core" lang="ar">يُسَاعِدُ صَقْر طِفْلَكُمْ فِي وَاجِبِ العَرَبِيِّ فِي البَيْتِ، وَيَصِلُ بَيْنَ العَرَبِيَّةِ الَّتِي يَتَكَلَّمُهَا وَالعَرَبِيَّةِ الَّتِي يَتَعَلَّمُهَا. <span class="en en-block" lang="en" dir="ltr">Sakr helps your child with Arabic homework at home, and bridges the gap between the Arabic they speak and the Arabic they learn.</span></p>
     <p class="gate-sub gate-gap" lang="ar">حِصَّةُ العَرَبِيَّةِ فِي المَدْرَسَةِ سَاعَةٌ تَقْرِيبًا فِي اليَوْمِ، وَفِي البَيْتِ لَا تَدْرِيبَ. فَيَتَأَخَّرُ الطِّفْلُ عَمَّا تَطْلُبُهُ المَدْرَسَةُ، وَيَدْفَعُ الأَهْلُ لِمُدَرِّسٍ خُصُوصِيٍّ لِإِنْجَازِ الوَاجِبِ. <span class="en en-block" lang="en" dir="ltr">School gives about an hour of Arabic a day, and there's no practice at home. Children fall behind what school expects, and parents pay tutors to get the homework done.</span></p>
     <p class="gate-sub" lang="ar">تَدْرِيبٌ يَوْمِيٌّ حَسَبَ مِنْهَاجِ وِزَارَةِ التَّرْبِيَةِ وَالتَّعْلِيمِ: يُكَلِّمُ طِفْلَكُمْ بِلَهْجَتِهِ، وَالقِرَاءَةُ وَالكِتَابَةُ بِالفُصْحَى. يُكْمِلُ المَدْرَسَةَ وَلَا يَحِلُّ مَحَلَّهَا. <span class="en en-block" lang="en" dir="ltr">Daily practice following the UAE Ministry of Education curriculum: Sakr talks with your child in their own dialect, and reading and writing are in Fusha. He works alongside school, not instead of it.</span></p>
     <p class="gate-err hidden" id="gate-welcome-err" role="alert"></p>
     <div class="gate-actions">
-      <button type="button" class="g-btn gold" data-gate="signup">سَجِّلْ مَجَّانًا <span class="en">Sign up free</span></button>
-      <button type="button" class="g-btn soft" data-gate="free">شَاهِدِ التَّطْبِيقَ <span class="en">See the app</span></button>
+      <button type="button" class="g-btn gold" data-gate="signup"><span class="w-closed">اِنْضَمُّوا إِلَى قَائِمَةِ الانْتِظَارِ <span class="en">Join the waitlist</span></span><span class="w-open">سَجِّلْ مَجَّانًا <span class="en">Sign up free</span></span></button>
+      <button type="button" class="g-btn soft w-open" data-gate="free">شَاهِدِ التَّطْبِيقَ <span class="en">See the app</span></button>
       <button type="button" class="g-link" data-gate="login">لَدَيَّ حِسَابٌ: تَسْجِيلُ الدُّخُولِ <span class="en">I have an account</span></button>
       <a class="g-link g-how" href="#journey">كَيْفَ يَعْمَلُ صَقْر؟ ↓ <span class="en">See how it works</span></a>
     </div>
@@ -142,7 +147,7 @@ html{scroll-behavior:smooth}
     </ul>
   </div>
   <div id="gate-more" lang="ar">
-    <div class="gm-bar"><b>صَقْر</b><button type="button" class="g-btn gold gm-small" data-gate="signup">سَجِّلْ مَجَّانًا <span class="en">Sign up free</span></button></div>
+    <div class="gm-bar"><b>صَقْر</b><button type="button" class="g-btn gold gm-small" data-gate="signup"><span class="w-closed">اِنْضَمُّوا إِلَى قَائِمَةِ الانْتِظَارِ <span class="en">Join the waitlist</span></span><span class="w-open">سَجِّلْ مَجَّانًا <span class="en">Sign up free</span></span></button></div>
     <section class="gm-band">
       <p><b>لِلْوَالِدَيْنِ:</b> تَقْرِيرٌ بِمُسْتَوَى السَّنَةِ، وَفَحْصٌ لِلْقِرَاءَةِ، وَمُتَابَعَةٌ لِلتَّقَدُّمِ. <span class="en en-block" lang="en" dir="ltr">For parents: a year-level report, a reading check and progress over time.</span></p>
       <ul class="gm-chips"><li>تَقْرِيرٌ لِلْوَالِدَيْنِ <span class="en">Parent report</span></li><li>آمِنٌ وَبِلَا إِعْلَانَاتٍ <span class="en">Safe, no ads</span></li><li>عَلَى الهَاتِفِ <span class="en">On any phone</span></li></ul>
@@ -152,13 +157,13 @@ html{scroll-behavior:smooth}
       <h2>مِنْ «أَفْهَمُ وَلَا أَقْرَأُ» إِلَى القِرَاءَةِ وَالكِتَابَةِ بِثِقَةٍ <span class="en en-block" lang="en" dir="ltr">From “I understand but can't read” to reading and writing with confidence, in 4 steps</span></h2>
       <ol class="gm-steps">
         <li><i>١</i><div><h3>اِخْتَارُوا العُمُرَ وَاللَّهْجَةَ <span class="en en-block" lang="en" dir="ltr">Pick the age and dialect</span></h3><p>مِنَ الرَّوْضَةِ إِلَى الصَّفِّ الثَّانِي عَشَرَ، بِلَهْجَةِ البَيْتِ. <span class="en en-block" lang="en" dir="ltr">From KG to Grade 12, in your home dialect.</span></p></div></li>
-        <li><i>٢</i><div><h3>صَقْر يُكَلِّمُ طِفْلَكُمْ <span class="en en-block" lang="en" dir="ltr">Sakr talks with your child</span></h3><p>بِلَهْجَتِهِ، وَبِصِيَغِ الوَلَدِ أَوِ البِنْتِ الصَّحِيحَةِ. <span class="en en-block" lang="en" dir="ltr">In their dialect, with the right boy or girl forms.</span></p></div></li>
+        <li><i>٢</i><div><h3>صَقْر يُكَلِّمُ طِفْلَكُمْ <span class="en en-block" lang="en" dir="ltr">Sakr talks with your child</span> (١٣+)</h3><p>بِلَهْجَتِهِ، وَبِصِيَغِ الوَلَدِ أَوِ البِنْتِ الصَّحِيحَةِ. <span class="en en-block" lang="en" dir="ltr">In their dialect, with the right boy or girl forms.</span></p></div></li>
         <li><i>٣</i><div><h3>دُرُوسٌ لِسَنَتِهِ الدِّرَاسِيَّةِ <span class="en en-block" lang="en" dir="ltr">Lessons for their school year</span></h3><p>قِرَاءَةٌ وَكِتَابَةٌ وَقَوَاعِدُ بِالفُصْحَى، بِصَوْتٍ وَاضِحٍ. <span class="en en-block" lang="en" dir="ltr">Reading, writing and grammar in Fusha, with a clear voice.</span></p></div></li>
-        <li><i>٤</i><div><h3>مُسَاعَدَةٌ فِي الوَاجِبِ <span class="en en-block" lang="en" dir="ltr">Homework help</span></h3><p>صَوِّرُوا الوَرَقَةَ: يَقْرَؤُهَا صَقْر، وَيُرْشِدُ خُطْوَةً خُطْوَةً، وَلَا يُعْطِي الجَوَابَ. <span class="en en-block" lang="en" dir="ltr">Photograph the sheet: Sakr reads it and guides step by step, without giving the answer.</span></p></div></li>
+        <li><i>٤</i><div><h3>مُسَاعَدَةٌ فِي الوَاجِبِ <span class="en en-block" lang="en" dir="ltr">Homework help</span> (١٣+)</h3><p>صَوِّرُوا الوَرَقَةَ: يَقْرَؤُهَا صَقْر، وَيُرْشِدُ خُطْوَةً خُطْوَةً، وَلَا يُعْطِي الجَوَابَ. <span class="en en-block" lang="en" dir="ltr">Photograph the sheet: Sakr reads it and guides step by step, without giving the answer.</span></p></div></li>
       </ol>
       <div class="gm-phone" aria-label="مِثَالٌ مِنَ التَّطْبِيقِ · Example from the app">
         <div class="gm-screen">
-          <p class="gm-top"><img src="./icon-512.png?v=6100" width="28" height="28" alt=""> الوَاجِبُ <span class="en">Homework</span></p>
+          <p class="gm-top"><img src="./icon-512.png?v=6100" width="28" height="28" alt=""> الوَاجِبُ <span class="en">Homework</span> (١٣+)</p>
           <p class="gm-say">قَرَيْت وَرَقْتَك. خَلْنَا نِبْدَا بْأَوَّل سُؤَال: <span class="en en-block" lang="en" dir="ltr">I read your sheet. Let's start with the first question:</span></p>
           <p class="gm-fu">لِمَاذَا ذَهَبَتِ العَائِلَةُ إِلَى البَحْرِ؟ <span class="en en-block" lang="en" dir="ltr">Why did the family go to the sea?</span></p>
           <p class="gm-hint">اِرْجِعْ إِلَى الجُمْلَةِ الأُولَى فِي النَّصِّ. <span class="en en-block" lang="en" dir="ltr">Go back to the first sentence of the text.</span></p>
@@ -171,9 +176,9 @@ html{scroll-behavior:smooth}
       <p class="gm-kick">المِيزَاتُ <span class="en">Features</span></p>
       <h2>كُلُّ مَا يَحْتَاجُهُ طِفْلُكُمْ فِي العَرَبِيَّةِ <span class="en en-block" lang="en" dir="ltr">Everything your child needs in Arabic</span></h2>
       <div class="gm-grid">
-        <div class="gm-card"><span class="gm-ic" aria-hidden="true">🗣️</span><h3>يَتَكَلَّمُ وَيَسْمَعُ <span class="en en-block" lang="en" dir="ltr">Talks and listens</span></h3><p>مُحَادَثَةٌ بِالصَّوْتِ بِلَهْجَةِ الطِّفْلِ. <span class="en en-block" lang="en" dir="ltr">Voice conversation in the child's dialect.</span></p></div>
+        <div class="gm-card"><span class="gm-ic" aria-hidden="true">🗣️</span><h3>يَتَكَلَّمُ وَيَسْمَعُ <span class="en en-block" lang="en" dir="ltr">Talks and listens</span> (١٣+)</h3><p>مُحَادَثَةٌ بِالصَّوْتِ بِلَهْجَةِ الطِّفْلِ. <span class="en en-block" lang="en" dir="ltr">Voice conversation in the child's dialect.</span></p></div>
         <div class="gm-card"><span class="gm-ic" aria-hidden="true">🇦🇪</span><h3>مِنْهَاجُ الإِمَارَاتِ <span class="en en-block" lang="en" dir="ltr">UAE curriculum</span></h3><p>العَرَبِيَّةُ لِلنَّاطِقِينَ بِهَا وَلِغَيْرِ النَّاطِقِينَ بِهَا. <span class="en en-block" lang="en" dir="ltr">Arabic A for native speakers and Arabic B for learners.</span></p></div>
-        <div class="gm-card"><span class="gm-ic" aria-hidden="true">📷</span><h3>الوَاجِبُ بِصُورَةٍ <span class="en en-block" lang="en" dir="ltr">Homework from a photo</span></h3><p>صُورَةٌ أَوْ مَلَفٌّ، وَإِرْشَادٌ بِلَا أَجْوِبَةٍ جَاهِزَةٍ. <span class="en en-block" lang="en" dir="ltr">A photo or a file, and guidance without ready answers.</span></p></div>
+        <div class="gm-card"><span class="gm-ic" aria-hidden="true">📷</span><h3>الوَاجِبُ بِصُورَةٍ <span class="en en-block" lang="en" dir="ltr">Homework from a photo</span> (١٣+)</h3><p>صُورَةٌ أَوْ مَلَفٌّ، وَإِرْشَادٌ بِلَا أَجْوِبَةٍ جَاهِزَةٍ. <span class="en en-block" lang="en" dir="ltr">A photo or a file, and guidance without ready answers.</span></p></div>
         <div class="gm-card"><span class="gm-ic" aria-hidden="true">📖</span><h3>فَحْصُ القِرَاءَةِ <span class="en en-block" lang="en" dir="ltr">Reading check</span></h3><p>يَعْرِفُ مُسْتَوَى القِرَاءَةِ، وَيُعَادُ كُلَّ فَصْلٍ. <span class="en en-block" lang="en" dir="ltr">Finds the reading level; repeat it each term.</span></p></div>
         <div class="gm-card"><span class="gm-ic" aria-hidden="true">🎲</span><h3>قِصَصٌ وَأَلْعَابٌ <span class="en en-block" lang="en" dir="ltr">Stories and games</span></h3><p>قِصَصٌ مَسْمُوعَةٌ وَأَلْعَابُ كَلِمَاتٍ. <span class="en en-block" lang="en" dir="ltr">Read-along stories and word games.</span></p></div>
         <div class="gm-card"><span class="gm-ic" aria-hidden="true">✍️</span><h3>كِتَابَةُ الحُرُوفِ <span class="en en-block" lang="en" dir="ltr">Writing letters</span></h3><p>تَتَبُّعُ الحُرُوفِ وَمُقَارَنَتُهَا بِالنَّمُوذَجِ. <span class="en en-block" lang="en" dir="ltr">Trace letters and compare with the model.</span></p></div>
@@ -190,15 +195,15 @@ html{scroll-behavior:smooth}
       <h2>آمِنٌ لِلْأَطْفَالِ <span class="en en-block" lang="en" dir="ltr">Safe for children</span></h2>
       <ul class="gm-list">
         <li>حِسَابُ العَائِلَةِ بِيَدِ الوَالِدَيْنِ. <span class="en en-block" lang="en" dir="ltr">The family account belongs to the parents.</span></li>
-        <li>التَّسْجِيلَاتُ وَالمُلَاحَظَاتُ تَبْقَى عَلَى الجِهَازِ. <span class="en en-block" lang="en" dir="ltr">Recordings and comments stay on the device.</span></li>
+        <li>التسجيلات تُرسل إلى Munsit، وتحتفظ بها. <span class="en en-block">Recordings go to the Munsit speech service; Munsit keeps them.</span></li>
         <li>لَا أَسْمَاءَ لِلْأَطْفَالِ فِي أَيِّ مَكَانٍ عَامٍّ. <span class="en en-block" lang="en" dir="ltr">Children's names never appear anywhere public.</span></li>
         <li>بِلَا إِعْلَانَاتٍ. <span class="en en-block" lang="en" dir="ltr">No ads.</span></li>
       </ul>
     </section>
     <section class="gm-end">
-      <h2>جَرِّبُوا صَقْرًا اليَوْمَ <span class="en en-block" lang="en" dir="ltr">Try Sakr today</span></h2>
-      <button type="button" class="g-btn gold" data-gate="signup">سَجِّلْ مَجَّانًا <span class="en">Sign up free</span></button>
-      <button type="button" class="g-btn soft" data-gate-top="free">شَاهِدِ التَّطْبِيقَ <span class="en">See the app</span></button>
+      <h2><span class="w-closed">كُونُوا أَوَّلَ مَنْ يُجَرِّبُ صَقْرًا <span class="en en-block">Be first to try Sakr</span></span><span class="w-open">جَرِّبُوا صَقْرًا اليَوْمَ <span class="en en-block">Try Sakr today</span></span></h2>
+      <button type="button" class="g-btn gold" data-gate="signup"><span class="w-closed">اِنْضَمُّوا إِلَى قَائِمَةِ الانْتِظَارِ <span class="en">Join the waitlist</span></span><span class="w-open">سَجِّلْ مَجَّانًا <span class="en">Sign up free</span></span></button>
+      <button type="button" class="g-btn soft w-open" data-gate-top="free">شَاهِدِ التَّطْبِيقَ <span class="en">See the app</span></button>
     </section>
   </div>
   <div class="gate-card hidden" id="gate-login">
@@ -214,6 +219,23 @@ html{scroll-behavior:smooth}
       </label>
       <p class="gate-err hidden" id="gate-login-err" role="alert"></p>
       <button type="submit" class="g-btn gold">دُخُولٌ <span class="en">Sign in</span></button>
+      <button type="button" class="g-back hidden" id="gate-forgot">نَسِيتُ كَلِمَةَ المُرُورِ <span class="en">Forgot password?</span></button>
+    </form>
+  </div>
+  <div class="gate-card hidden" id="gate-wait">
+    <form class="gate-form" id="gate-wait-form">
+      <button type="button" class="g-back" data-gate="back">→ رُجُوعٌ <span class="en">Back</span></button>
+      <h2 lang="ar">قَائِمَةُ الانْتِظَارِ</h2>
+      <p class="en en-block center" lang="en">Join the waitlist</p>
+      <p class="gate-sub" lang="ar">التَّسْجِيلُ مُغْلَقٌ حَالِيًّا. اُتْرُكُوا بَرِيدَ أَحَدِ الوَالِدَيْنِ وَنُرَاسِلُكُمْ عِنْدَمَا نَفْتَحُ. نَسْتَخْدِمُهُ لِهَذَا فَقَطْ. <span class="en en-block">Sign-up is not open yet. Leave a parent's email and we will write to you when it opens. We use it only for that.</span></p>
+      <label>بَرِيدُ أَحَدِ الوَالِدَيْنِ <span class="en">Parent's email</span>
+        <input id="gate-wait-email" type="email" dir="ltr" autocomplete="email" required>
+      </label>
+      <p class="gate-err hidden" id="gate-wait-err" role="alert"></p>
+      <p class="gate-sub hidden" id="gate-wait-ok" role="status"><b>شُكْرًا! سَنُرَاسِلُكُمْ عِنْدَ الِافْتِتَاحِ. <span class="en en-block">Thank you. We will write to you when sign-up opens.</span></b></p>
+      <button type="submit" class="g-btn gold">أَضِيفُونِي <span class="en">Add me</span></button>
+      <p class="gate-sub" lang="ar">لِلْحَذْفِ مِنَ القَائِمَةِ رَاسِلُونَا. <span class="en en-block">To be removed, write to us: <bdi dir="ltr">hello@meetsakr.com</bdi></span></p>
+      <button type="button" class="g-link" data-gate="invite">لَدَيَّ رَمْزُ دَعْوَةٍ <span class="en">I have an invite code</span></button>
     </form>
   </div>
   <div class="gate-card hidden" id="gate-signup">
@@ -226,6 +248,9 @@ html{scroll-behavior:smooth}
       </label>
       <label>كَلِمَةُ المُرُورِ (١٠ أَحْرُفٍ أَوْ أَكْثَر) <span class="en">Password (10+ characters)</span>
         <input id="gate-signup-pw" type="password" dir="ltr" autocomplete="new-password" minlength="10" required>
+      </label>
+      <label class="w-closed">رَمْزُ الدَّعْوَةِ <span class="en">Invite code</span>
+        <input id="gate-invite" type="text" dir="ltr" autocomplete="off" autocapitalize="off" spellcheck="false">
       </label>
       <label class="gate-check"><input id="gate-c1" type="checkbox"> أَنَا وَالِدٌ أَوْ وَلِيُّ أَمْرٍ. <span class="en">I am a parent or guardian.</span></label>
       <label class="gate-check"><input id="gate-c2" type="checkbox"> أُوَافِقُ عَلَى اسْتِخْدَامِ الطِّفْلِ لِلتَّطْبِيقِ. <span class="en">I consent to my child's use of the app.</span></label>
@@ -241,6 +266,6 @@ html{scroll-behavior:smooth}
 </div>
 
 <noscript><p style="padding:20px;text-align:center">Please turn on JavaScript to use Sakr.</p></noscript>
-<script defer src="./app.75142cb3b3.js"></script>
+<script defer src="./app.fe965d1f01.js"></script>
 </body>
 </html>

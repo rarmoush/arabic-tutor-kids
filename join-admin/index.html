@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer"><title>Sakr waiting list (owner)</title>
+<style>body{font:16px/1.5 system-ui,sans-serif;max-width:30rem;margin:2rem auto;padding:0 1rem}input,button{font:inherit;padding:.6rem;width:100%;box-sizing:border-box;margin:.3rem 0}#msg{font-weight:700}</style></head>
+<body>
+<h1>Waiting list</h1>
+<p>For the owner of Sakr only. Type the admin key you saved on the server (ADMIN_TOKEN). It is not stored on this device.</p>
+<label>Admin key<input id="key" type="password" autocomplete="off"></label>
+<button id="get">Download the list</button>
+<label>Remove one address<input id="email" type="email" autocomplete="off"></label>
+<button id="rm">Remove</button>
+<p id="msg" role="status"></p>
+<script>
+(function () {
+  var API = 'https://saqqour-tutor.rarmoush.workers.dev/api/acc/admin/waitlist';
+  var $ = function (i) { return document.getElementById(i); };
+  function say(t) { $('msg').textContent = t; }
+  function ask(path, body) {
+    return fetch(API + path, { method: 'POST', headers: { 'Content-Type': 'application/json', 'X-Admin-Token': $('key').value.trim() }, body: JSON.stringify(body || {}) }).then(function (r) {
+      if (r.status === 403) throw new Error('That key is not right.');
+      if (r.status === 404) throw new Error('The server has no admin key set, or is not updated yet.');
+      if (r.status === 429) throw new Error('Too many tries. Wait a while.');
+      if (!r.ok) throw new Error('The server answered ' + r.status + '.');
+      return r.json();
+    });
+  }
+  /* a cell that starts like a formula is kept as text by the spreadsheet */
+  function cell(v) { v = String(v); if (/^[=+\-@]/.test(v)) v = "'" + v; return '"' + v.replace(/"/g, '""') + '"'; }
+  $('get').onclick = function () {
+    say('…');
+    ask('').then(function (j) {
+      var csv = 'email,joined\r\n' + j.rows.map(function (r) { return cell(r.email) + ',' + new Date(r.created).toISOString(); }).join('\r\n');
+      var a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([csv], { type: 'text/csv' })); a.download = 'sakr-waiting-list.csv'; document.body.appendChild(a); a.click(); a.remove();
+      say(j.rows.length + ' address(es) in the downloaded file.');
+    }).catch(function (e) { say(e.message); });
+  };
+  $('rm').onclick = function () {
+    var email = $('email').value.trim(); if (!email) return say('Type the address to remove.');
+    ask('/remove', { email: email }).then(function (j) { say(j.removed ? 'Removed.' : 'That address is not on the list.'); $('email').value = ''; }).catch(function (e) { say(e.message); });
+  };
+})();
+</script>
+</body></html>
