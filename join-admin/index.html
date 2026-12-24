@@ -8,10 +8,13 @@
 <button id="get">Download the list</button>
 <label>Remove one address<input id="email" type="email" autocomplete="off"></label>
 <button id="rm">Remove</button>
+<p>A one-time invite code lets one person make one account.</p>
+<button id="inv">Make a one-time invite code</button>
+<input id="code" readonly placeholder="the new code appears here">
 <p id="msg" role="status"></p>
 <script>
 (function () {
-  var API = 'https://saqqour-tutor.rarmoush.workers.dev/api/acc/admin/waitlist';
+  var API = 'https://saqqour-tutor.rarmoush.workers.dev/api/acc/admin/';
   var $ = function (i) { return document.getElementById(i); };
   function say(t) { $('msg').textContent = t; }
   function ask(path, body) {
@@ -27,15 +30,19 @@
   function cell(v) { v = String(v); if (/^[=+\-@]/.test(v)) v = "'" + v; return '"' + v.replace(/"/g, '""') + '"'; }
   $('get').onclick = function () {
     say('…');
-    ask('').then(function (j) {
-      var csv = 'email,joined\r\n' + j.rows.map(function (r) { return cell(r.email) + ',' + new Date(r.created).toISOString(); }).join('\r\n');
+    ask('waitlist').then(function (j) {
+      var csv = 'place,email,joined,referrals\r\n' + j.rows.map(function (r) { return [r.place, cell(r.email), new Date(r.created).toISOString(), r.refs].join(','); }).join('\r\n');
       var a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([csv], { type: 'text/csv' })); a.download = 'sakr-waiting-list.csv'; document.body.appendChild(a); a.click(); a.remove();
       say(j.rows.length + ' address(es) in the downloaded file.');
     }).catch(function (e) { say(e.message); });
   };
+  $('inv').onclick = function () {
+    say('…');
+    ask('invite').then(function (j) { $('code').value = j.code; $('code').select(); say('Send this code and the link https://sakr.ai/?invite to one person. It is not shown again.'); }).catch(function (e) { say(e.message); });
+  };
   $('rm').onclick = function () {
     var email = $('email').value.trim(); if (!email) return say('Type the address to remove.');
-    ask('/remove', { email: email }).then(function (j) { say(j.removed ? 'Removed.' : 'That address is not on the list.'); $('email').value = ''; }).catch(function (e) { say(e.message); });
+    ask('waitlist/remove', { email: email }).then(function (j) { say(j.removed ? 'Removed.' : 'That address is not on the list.'); $('email').value = ''; }).catch(function (e) { say(e.message); });
   };
 })();
 </script>

@@ -19,7 +19,7 @@
 <link rel="manifest" href="./manifest.webmanifest?v=6500">
 <link rel="preload" href="./fonts/Readex-arabic.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="./fonts/NotoNaskh-arabic.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="./app.fe965d1f01.js" as="script">
+<link rel="preload" href="./app.c47e3ae716.js" as="script">
 <style>
 /* t615: public welcome only. No game, lesson or tutor styles. */
 @font-face{font-family:'El Messiri';src:url('./fonts/ElMessiri-500-arabic.woff2') format('woff2');font-weight:500 700;font-style:normal;font-display:swap;unicode-range:U+0600-06FF,U+0750-077F,U+0870-088E,U+0890-0891,U+0897-08E1,U+08E3-08FF,U+200C-200E,U+2010-2011,U+204F,U+2E41,U+FB50-FDFF,U+FE70-FE74,U+FE76-FEFC}
@@ -136,6 +136,7 @@ html{scroll-behavior:smooth}
     <p class="gate-err hidden" id="gate-welcome-err" role="alert"></p>
     <div class="gate-actions">
       <button type="button" class="g-btn gold" data-gate="signup"><span class="w-closed">اِنْضَمُّوا إِلَى قَائِمَةِ الانْتِظَارِ <span class="en">Join the waitlist</span></span><span class="w-open">سَجِّلْ مَجَّانًا <span class="en">Sign up free</span></span></button>
+      <button type="button" class="g-btn soft w-closed" data-gate="invite">لَدَيَّ دَعْوَةٌ <span class="en">I have an invite</span></button>
       <button type="button" class="g-btn soft w-open" data-gate="free">شَاهِدِ التَّطْبِيقَ <span class="en">See the app</span></button>
       <button type="button" class="g-link" data-gate="login">لَدَيَّ حِسَابٌ: تَسْجِيلُ الدُّخُولِ <span class="en">I have an account</span></button>
       <a class="g-link g-how" href="#journey">كَيْفَ يَعْمَلُ صَقْر؟ ↓ <span class="en">See how it works</span></a>
@@ -203,6 +204,7 @@ html{scroll-behavior:smooth}
     <section class="gm-end">
       <h2><span class="w-closed">كُونُوا أَوَّلَ مَنْ يُجَرِّبُ صَقْرًا <span class="en en-block">Be first to try Sakr</span></span><span class="w-open">جَرِّبُوا صَقْرًا اليَوْمَ <span class="en en-block">Try Sakr today</span></span></h2>
       <button type="button" class="g-btn gold" data-gate="signup"><span class="w-closed">اِنْضَمُّوا إِلَى قَائِمَةِ الانْتِظَارِ <span class="en">Join the waitlist</span></span><span class="w-open">سَجِّلْ مَجَّانًا <span class="en">Sign up free</span></span></button>
+      <button type="button" class="g-btn soft w-closed" data-gate="invite">لَدَيَّ دَعْوَةٌ <span class="en">I have an invite</span></button>
       <button type="button" class="g-btn soft w-open" data-gate-top="free">شَاهِدِ التَّطْبِيقَ <span class="en">See the app</span></button>
     </section>
   </div>
@@ -220,22 +222,6 @@ html{scroll-behavior:smooth}
       <p class="gate-err hidden" id="gate-login-err" role="alert"></p>
       <button type="submit" class="g-btn gold">دُخُولٌ <span class="en">Sign in</span></button>
       <button type="button" class="g-back hidden" id="gate-forgot">نَسِيتُ كَلِمَةَ المُرُورِ <span class="en">Forgot password?</span></button>
-    </form>
-  </div>
-  <div class="gate-card hidden" id="gate-wait">
-    <form class="gate-form" id="gate-wait-form">
-      <button type="button" class="g-back" data-gate="back">→ رُجُوعٌ <span class="en">Back</span></button>
-      <h2 lang="ar">قَائِمَةُ الانْتِظَارِ</h2>
-      <p class="en en-block center" lang="en">Join the waitlist</p>
-      <p class="gate-sub" lang="ar">التَّسْجِيلُ مُغْلَقٌ حَالِيًّا. اُتْرُكُوا بَرِيدَ أَحَدِ الوَالِدَيْنِ وَنُرَاسِلُكُمْ عِنْدَمَا نَفْتَحُ. نَسْتَخْدِمُهُ لِهَذَا فَقَطْ. <span class="en en-block">Sign-up is not open yet. Leave a parent's email and we will write to you when it opens. We use it only for that.</span></p>
-      <label>بَرِيدُ أَحَدِ الوَالِدَيْنِ <span class="en">Parent's email</span>
-        <input id="gate-wait-email" type="email" dir="ltr" autocomplete="email" required>
-      </label>
-      <p class="gate-err hidden" id="gate-wait-err" role="alert"></p>
-      <p class="gate-sub hidden" id="gate-wait-ok" role="status"><b>شُكْرًا! سَنُرَاسِلُكُمْ عِنْدَ الِافْتِتَاحِ. <span class="en en-block">Thank you. We will write to you when sign-up opens.</span></b></p>
-      <button type="submit" class="g-btn gold">أَضِيفُونِي <span class="en">Add me</span></button>
-      <p class="gate-sub" lang="ar">لِلْحَذْفِ مِنَ القَائِمَةِ رَاسِلُونَا. <span class="en en-block">To be removed, write to us: <bdi dir="ltr">hello@meetsakr.com</bdi></span></p>
-      <button type="button" class="g-link" data-gate="invite">لَدَيَّ رَمْزُ دَعْوَةٍ <span class="en">I have an invite code</span></button>
     </form>
   </div>
   <div class="gate-card hidden" id="gate-signup">
@@ -266,6 +252,6 @@ html{scroll-behavior:smooth}
 </div>
 
 <noscript><p style="padding:20px;text-align:center">Please turn on JavaScript to use Sakr.</p></noscript>
-<script defer src="./app.fe965d1f01.js"></script>
+<script defer src="./app.c47e3ae716.js"></script>
 </body>
 </html>
