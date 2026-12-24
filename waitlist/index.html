@@ -6,39 +6,41 @@ h1{margin:0;text-align:center;font-size:1.6rem}.en{display:block;direction:ltr;u
 label{display:block;font-weight:700}input{box-sizing:border-box;width:100%;min-height:48px;border:2px solid #e6dcc8;border-radius:14px;padding:8px 12px;font:inherit;direction:ltr}
 button,.btn{display:block;box-sizing:border-box;width:100%;min-height:52px;border:0;border-radius:16px;margin:10px 0;padding:8px;background:#ffc83d;color:#14314a;font:inherit;font-weight:700;text-align:center;text-decoration:none;cursor:pointer}
 .soft{background:#e6f4f2;color:#146c6c}.err{color:#9b1c1c;background:#ffe8e8;border-radius:12px;padding:8px 12px}.big{font-size:2.6rem;font-weight:800;text-align:center;margin:0;color:#146c6c}
-[hidden]{display:none!important}a{color:#146c6c}
+.note{margin:8px 0;font-size:.9rem;line-height:1.5}[hidden]{display:none!important}a{color:#146c6c}
 </style></head>
 <body><main>
-<a href="../">→ صَقْر <span class="en">Back to Sakr</span></a>
-<h1>قَائِمَةُ الانْتِظَارِ <span class="en">Join the waitlist</span></h1>
+<a href="../">→ <span translate="no" class="notranslate">صَقْر</span> <span class="en" lang="en" dir="ltr">Back to Sakr</span></a>
+<h1>قَائِمَةُ الانْتِظَارِ <span class="en" lang="en" dir="ltr">Join the waitlist</span></h1>
 
 <form id="join" novalidate>
-<p>التَّسْجِيلُ مُغْلَقٌ حَالِيًّا. اُتْرُكُوا بَرِيدَ أَحَدِ الوَالِدَيْنِ وَنُرَاسِلُكُمْ عِنْدَمَا نَفْتَحُ. نَسْتَخْدِمُهُ لِهَذَا فَقَطْ.<span class="en">Sign-up is not open yet. Leave a parent's email and we will write to you when it opens. We use it only for that.</span></p>
-<label for="email">بَرِيدُ أَحَدِ الوَالِدَيْنِ <span class="en">Parent's email</span></label>
+<p>التَّسْجِيلُ مُغْلَقٌ حَالِيًّا. اُتْرُكُوا بَرِيدَ أَحَدِ الوَالِدَيْنِ وَنُرَاسِلُكُمْ عِنْدَمَا نَفْتَحُ. نَسْتَخْدِمُهُ لِهَذَا فَقَطْ.<span class="en" lang="en" dir="ltr">Sign-up is not open yet. Leave a parent's email and we will write to you when it opens. We use it only for that.</span></p>
+<p class="note">المحادثة ومساعدة الواجب حاليًّا لعمر ١٣+ فقط.<span class="en" lang="en" dir="ltr">Chat and homework help are for ages 13+ for now.</span></p>
+<p class="note">التسجيلات تُرسل إلى Munsit، وتحتفظ بها.<span class="en" lang="en" dir="ltr">Recordings go to the Munsit speech service; Munsit keeps them.</span></p>
+<label for="email">بَرِيدُ أَحَدِ الوَالِدَيْنِ <span class="en" lang="en" dir="ltr">Parent's email</span></label>
 <input id="email" type="email" autocomplete="email" required>
 <p class="err" id="err" role="alert" hidden></p>
-<p id="again" role="status" hidden><b>هَذَا البَرِيدُ عَلَى القَائِمَةِ مِنْ قَبْلُ. اِفْتَحُوا رَابِطَكُمُ الخَاصَّ لِرُؤْيَةِ مَرْكَزِكُمْ.<span class="en">This address is already on the list. Open your private link to see your place.</span></b></p>
-<button type="submit">أَضِيفُونِي <span class="en">Add me</span></button>
+<p id="again" role="status" hidden><b>هَذَا البَرِيدُ عَلَى القَائِمَةِ مِنْ قَبْلُ. اِفْتَحُوا رَابِطَكُمُ الخَاصَّ لِرُؤْيَةِ مَرْكَزِكُمْ.<span class="en" lang="en" dir="ltr">This address is already on the list. Open your private link to see your place.</span></b></p>
+<button type="submit">أَضِيفُونِي <span class="en" lang="en" dir="ltr">Add me</span></button>
 </form>
 
 <section id="mine" hidden>
-<p>مَرْكَزُكُمْ الآنَ<span class="en">Your place now</span></p>
+<p>مَرْكَزُكُمْ الآنَ<span class="en" lang="en" dir="ltr">Your place now</span></p>
 <p class="big" id="place"></p>
-<p>اِنْضَمَّ مِنْ رَابِطِكُمْ: <b id="refs"></b><span class="en">Parents who joined through your link count here.</span></p>
-<label for="share">رَابِطُ الدَّعْوَةِ: شَارِكُوهُ <span class="en">Your link to share</span></label>
+<p>اِنْضَمَّ مِنْ رَابِطِكُمْ: <b id="refs"></b><span class="en" lang="en" dir="ltr">Parents who joined through your link count here.</span></p>
+<label for="share">رَابِطُ الدَّعْوَةِ: شَارِكُوهُ <span class="en" lang="en" dir="ltr">Your link to share</span></label>
 <input id="share" readonly>
-<button type="button" data-copy="share">اِنْسَخُوا رَابِطَ المُشَارَكَةِ <span class="en">Copy the link to share</span></button>
-<label for="own">رَابِطُكُمُ الخَاصُّ لِرُؤْيَةِ مَرْكَزِكُمْ لَاحِقًا. لَا تُشَارِكُوهُ. <span class="en">Your private link to check your place later. Don't share it.</span></label>
+<button type="button" data-copy="share">اِنْسَخُوا رَابِطَ المُشَارَكَةِ <span class="en" lang="en" dir="ltr">Copy the link to share</span></button>
+<label for="own">رَابِطُكُمُ الخَاصُّ لِرُؤْيَةِ مَرْكَزِكُمْ لَاحِقًا. لَا تُشَارِكُوهُ. <span class="en" lang="en" dir="ltr">Your private link to check your place later. Don't share it.</span></label>
 <input id="own" readonly>
-<button type="button" class="soft" data-copy="own">اِنْسَخُوا الرَّابِطَ الخَاصَّ <span class="en">Copy the private link</span></button>
-<p id="copied" role="status" hidden>تَمَّ النَّسْخُ<span class="en">Copied</span></p>
-<button type="button" class="soft" id="other">بَرِيدٌ آخَرُ <span class="en">Join with another email</span></button>
+<button type="button" class="soft" data-copy="own">اِنْسَخُوا الرَّابِطَ الخَاصَّ <span class="en" lang="en" dir="ltr">Copy the private link</span></button>
+<p id="copied" role="status" hidden>تَمَّ النَّسْخُ<span class="en" lang="en" dir="ltr">Copied</span></p>
+<button type="button" class="soft" id="other">بَرِيدٌ آخَرُ <span class="en" lang="en" dir="ltr">Join with another email</span></button>
 </section>
 
 <p><b>كَيْفَ تَتَقَدَّمُونَ: كُلُّ وَلِيِّ أَمْرٍ يَنْضَمُّ مِنْ رَابِطِكُمْ يُقَدِّمُكُمْ ٥ مَرَاكِزَ.</b> الانْضِمَامُ مِنِ اتِّصَالِ الإِنْتَرْنِتِ نَفْسِهِ لَا يُحْسَبُ، وَيُحْسَبُ ٣ فَقَطْ مِنْ أَيِّ اتِّصَالٍ آخَرَ. لَا نُرْسِلُ شَيْئًا لِمَنْ تَدْعُونَهُمْ.
-<span class="en">How to move up: each parent who joins through your link moves you up 5 places. Joins from your own internet connection don't count, and only 3 from any one other connection count. We send nothing to the people you invite.</span></p>
-<a class="btn soft" href="../?invite">لَدَيَّ دَعْوَةٌ <span class="en">I have an invite</span></a>
-<p>لِلْحَذْفِ مِنَ القَائِمَةِ رَاسِلُونَا. <span class="en">To be removed, write to us: <bdi dir="ltr">hello@meetsakr.com</bdi></span><a href="../privacy/">سِيَاسَةُ الخُصُوصِيَّة <span class="en">Privacy</span></a></p>
+<span class="en" lang="en" dir="ltr">How to move up: each parent who joins through your link moves you up 5 places. Joins from your own internet connection don't count, and only 3 from any one other connection count. We send nothing to the people you invite.</span></p>
+<a class="btn soft" href="../?invite">لَدَيَّ دَعْوَةٌ <span class="en" lang="en" dir="ltr">I have an invite</span></a>
+<p>لِلْحَذْفِ مِنَ القَائِمَةِ رَاسِلُونَا. <span class="en" lang="en" dir="ltr">To be removed, write to us: <bdi dir="ltr">hello@meetsakr.com</bdi></span><a href="../privacy/">الخُصُوصِيَّة · <span lang="en">Privacy</span></a> <a href="../safety/">السَّلَامَة · <span lang="en">Safety</span></a> <a href="../terms/">الشُّرُوط · <span lang="en">Terms</span></a></p>
 </main>
 <script>
 (function () {
@@ -51,7 +53,7 @@ button,.btn{display:block;box-sizing:border-box;width:100%;min-height:52px;borde
     return fetch(API + path, body ? { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) } : {}).then(function (r) {
       return r.json().then(function (j) { return { status: r.status, j: j }; }); }).catch(function () { return { status: 0, j: {} }; });
   }
-  function fail(ar, en) { var el = $('err'); el.textContent = ar; var s = document.createElement('span'); s.className = 'en'; s.textContent = en; el.appendChild(s); el.hidden = false; }
+  function fail(ar, en) { var el = $('err'); el.textContent = ar; var s = document.createElement('span'); s.className = 'en'; s.lang = 'en'; s.textContent = en; el.appendChild(s); el.hidden = false; }
   var digits = function (n) { return String(n).replace(/\d/g, function (d) { return '٠١٢٣٤٥٦٧٨٩'[d]; }); };
   function mine(key, j) {
     try { localStorage.setItem(KEY, key); } catch (e) { /* the private link still works */ }
