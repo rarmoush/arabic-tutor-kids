@@ -19,7 +19,7 @@
 <link rel="manifest" href="./manifest.webmanifest?v=6500">
 <link rel="preload" href="./fonts/Readex-arabic.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="./fonts/NotoNaskh-arabic.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="./app.2b2bb12a96.js" as="script">
+<link rel="preload" href="./app.d1014c329d.js" as="script">
 <style>
 /* t615: public welcome only. No game, lesson or tutor styles. */
 @font-face{font-family:'El Messiri';src:url('./fonts/ElMessiri-500-arabic.woff2') format('woff2');font-weight:500 700;font-style:normal;font-display:swap;unicode-range:U+0600-06FF,U+0750-077F,U+0870-088E,U+0890-0891,U+0897-08E1,U+08E3-08FF,U+200C-200E,U+2010-2011,U+204F,U+2E41,U+FB50-FDFF,U+FE70-FE74,U+FE76-FEFC}
@@ -76,34 +76,93 @@ body{padding:max(16px,env(safe-area-inset-top)) 18px 24px;display:flex;flex-dire
 /* t642: while sign-up is closed the page offers the waiting list; the server says when it is open */
 .w-open{display:none!important}#gate.open .w-open{display:revert!important}#gate.open .g-btn.w-open{display:block!important}#gate.open .w-closed{display:none!important}
 
-/* t645: one phone screen: the falcon, the name, what it is, and the way in */
-body{min-height:100vh;min-height:100svh;padding:max(10px,env(safe-area-inset-top)) 16px max(8px,env(safe-area-inset-bottom));justify-content:center}
-#gate .gate-card{padding:18px 18px 12px}
-#gate-welcome .gate-falcon{width:min(140px,22svh);height:min(140px,22svh);margin-bottom:2px}
-#gate-welcome h1{margin:0;line-height:1.5}
-.gate-name{display:block;font-family:'Readex Pro',system-ui,sans-serif;font-size:1.1rem;font-weight:600;line-height:1.3}
-#gate-welcome .gate-head{font-size:1.15rem;margin:6px 0 14px}
-#gate-welcome .gate-head .en{font-size:1rem}
-#gate-welcome .gate-actions{gap:4px}
+/* t647: the public page reads as a website: full width, pictures with a few words each */
+html,body{background:var(--cream)}
+body{display:block;padding:0 0 max(8px,env(safe-area-inset-bottom))}
+#gate{max-width:none;margin:0}
+#gate .gate-card{max-width:420px;margin:24px auto;width:calc(100% - 32px)}
+#gate .gate-load{padding:60px 16px}
+.site{text-align:center}
+.s-top{display:flex;justify-content:space-between;align-items:center;gap:12px;max-width:1040px;margin:0 auto;padding:max(8px,env(safe-area-inset-top)) 18px 4px}
+.s-brand{font-family:'El Messiri',sans-serif;font-size:1.3rem}.s-brand span[lang=en]{font-family:'Readex Pro',system-ui,sans-serif;font-size:.9rem;font-weight:600}
+.s-top .g-link{font-size:.9rem}
+#gate-welcome-err{max-width:520px;margin:8px auto}
+.s-hero{background:linear-gradient(180deg,var(--cream) 0,#cfeaf6 28%,#fff0c8 82%,var(--cream));padding:18px 16px 8px}
+.s-hero h1{font-family:'El Messiri',sans-serif;font-size:3.2rem;line-height:1.4;margin:0}
+.gate-name{display:block;font-family:'Readex Pro',system-ui,sans-serif;font-size:1.3rem;font-weight:600;line-height:1.3}
+.s-hero .gate-head{font-size:1.6rem;margin:10px 0 4px}
+.s-hero .gate-head .en{font-size:1.25rem}
+.s-motto{font-family:'El Messiri','Noto Naskh Arabic',sans-serif;font-size:2rem;font-weight:700;line-height:1.5;margin:8px 0 0;color:var(--teal)}
+.s-motto .en{font-family:'Readex Pro',system-ui,sans-serif;font-size:1.6rem;font-weight:600;opacity:1}
+.s-hero .s-motto+.gate-head{font-size:1.15rem;margin-top:8px}
+.s-hero .s-motto+.gate-head .en{font-size:1rem}
+.s-falcons{display:block;width:min(440px,100%);height:auto;margin:14px auto 6px;border-radius:26px;box-shadow:0 14px 34px rgba(20,50,74,.16)}
+.site .en.off{display:none}
+/* the home page footer is Arabic only; sign-in and sign-up keep both languages */
+#gate:has(#gate-welcome:not(.hidden)) .gate-legal .en{display:none}
+.s-part{max-width:1040px;margin:0 auto;padding:34px 20px 6px}
+.s-part h2{font-family:'El Messiri','Noto Naskh Arabic',sans-serif;font-size:1.6rem;margin:14px 0 4px;line-height:1.5}
+.s-part h2 .en{font-family:'Readex Pro',system-ui,sans-serif;font-size:1.1rem}
+.s-part p{margin:0;line-height:1.7;color:#35566a}
+.s-shot{margin:0}
+.s-shot img{display:block;width:min(340px,100%);height:auto;margin:0 auto;border-radius:22px;border:1px solid #efe6d2;background:#fff;box-shadow:0 14px 34px rgba(20,50,74,.14)}
+.s-join{max-width:420px;margin:0 auto;padding:40px 18px 8px;gap:6px!important}
 #gate a.g-btn{display:flex;flex-direction:column;justify-content:center;text-decoration:none}
 a.g-link{display:inline-block;text-decoration:none}
-#gate-welcome .g-link{font-size:.9rem;min-height:40px;padding:4px}
-#gate .gate-legal{margin:8px 0 0}
+#gate .gate-legal{margin:14px 0 0;padding:14px 12px 4px;border-top:1px solid #efe6d2}
 .gate-note{margin:0;font-size:.85rem;line-height:1.6;color:#35566a}
+@media (min-width:800px){
+  .s-hero{display:grid;grid-template-columns:1fr 1fr;align-items:center;padding:48px max(24px,calc((100% - 1040px)/2)) 24px}
+  .s-hero h1{font-size:4.6rem}.s-hero .gate-head{font-size:2.1rem}.s-hero .gate-head .en{font-size:1.6rem}
+  .s-motto{font-size:2.8rem}.s-motto .en{font-size:2.3rem}.s-hero .s-motto+.gate-head{font-size:1.45rem}.s-hero .s-motto+.gate-head .en{font-size:1.2rem}
+  .s-part{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:center;padding-top:64px}
+  .s-part h2{font-size:2.1rem}.s-part h2 .en{font-size:1.4rem}.s-part p{font-size:1.25rem}.s-part p .en{font-size:1.05rem}
+  .s-part:nth-of-type(even) .s-shot{order:2}
+  .s-shot img{width:min(400px,100%)}
+}
 
 </style>
 </head>
 <body>
 <div id="gate">
-  <div class="gate-card" id="gate-welcome">
-    <img class="gate-falcon" src="./icon-512.png?v=6100" width="140" height="140" alt="">
-    <h1 class="notranslate" translate="no"><span lang="ar" dir="rtl">صَقْر</span> <span class="gate-name" lang="en" dir="ltr">Sakr</span></h1>
-    <p class="gate-head"><span lang="ar" dir="rtl">مُعَلِّمُ العَرَبِيَّةِ بِالذَّكَاءِ الاصْطِنَاعِيِّ</span><span class="en en-block" lang="en" dir="ltr">AI Arabic tutor</span></p>
+  <div class="site" id="gate-welcome">
+    <header class="s-top">
+      <b class="s-brand notranslate" translate="no"><span lang="ar" dir="rtl">صَقْر</span></b>
+      <button type="button" class="g-link" data-gate="login"><span lang="ar">تَسْجِيلُ الدُّخُولِ</span> <span class="en" lang="en" dir="ltr">Sign in</span></button>
+    </header>
     <p class="gate-err hidden" id="gate-welcome-err" role="alert"></p>
-    <div class="gate-actions">
+    <div class="s-hero">
+      <div class="s-hero-words">
+        <h1 class="notranslate" translate="no"><span lang="ar" dir="rtl">صَقْر</span></h1>
+        <p class="s-motto"><span lang="ar" dir="rtl">حَلِّقْ مَعَ <span translate="no" class="notranslate">صَقْر</span></span><span class="en en-block off" lang="en" dir="ltr">Soar with <span translate="no" class="notranslate">Sakr</span></span></p>
+        <p class="gate-head"><span lang="ar" dir="rtl">مُعَلِّمُ العَرَبِيَّةِ بِالذَّكَاءِ الاصْطِنَاعِيِّ</span><span class="en en-block" lang="en" dir="ltr">AI Arabic tutor</span></p>
+      </div>
+      <img class="s-falcons" src="./home/flying.e0373615.webp" width="671" height="668" alt="Sakr the falcon">
+    </div>
+    <section class="s-part">
+      <figure class="s-shot s-map"><img src="./home/map.54ad290a.webp" width="600" height="580" alt="Island map in the app" loading="lazy"></figure>
+      <div class="s-words"><h2><span lang="ar" dir="rtl">رِحْلَةٌ بَيْنَ الجُزُرِ</span></h2><p><span lang="ar" dir="rtl">دُرُوسٌ لِكُلِّ سَنَةٍ دِرَاسِيَّةٍ.</span></p></div>
+    </section>
+    <section class="s-part">
+      <figure class="s-shot s-grammar"><img src="./home/grammar.44806255.webp" width="600" height="500" alt="Sakr the falcon with building blocks" loading="lazy"></figure>
+      <div class="s-words"><h2><span lang="ar" dir="rtl">القَوَاعِدُ</span></h2><p><span lang="ar" dir="rtl">دَرْسٌ قَصِيرٌ، ثُمَّ أَلْعَابٌ.</span></p></div>
+    </section>
+    <section class="s-part">
+      <figure class="s-shot s-story"><img src="./home/story.c9e3d597.webp" width="600" height="768" alt="A story page" loading="lazy"></figure>
+      <div class="s-words"><h2><span lang="ar" dir="rtl">القِرَاءَةُ</span></h2><p><span lang="ar" dir="rtl">قِصَصٌ: اِسْتَمِعْ، ثُمَّ اقْرَأْ.</span></p></div>
+    </section>
+    <section class="s-part">
+      <figure class="s-shot s-writing"><img src="./home/writing.65fd8538.webp" width="600" height="500" alt="Sakr the falcon with a pen" loading="lazy"></figure>
+      <div class="s-words"><h2><span lang="ar" dir="rtl">الكِتَابَةُ</span></h2><p><span lang="ar" dir="rtl">مِنَ الحَرْفِ إِلَى الكَلِمَةِ وَالجُمْلَةِ.</span></p></div>
+    </section>
+    <section class="s-part">
+      <figure class="s-shot s-homework"><img src="./home/school.19e6849c.webp" width="600" height="500" alt="Sakr the falcon with a school bag in a classroom" loading="lazy"></figure>
+      <div class="s-words"><h2><span lang="ar" dir="rtl">مُسَاعَدَةٌ فِي الوَاجِبِ · ١٣+</span></h2><p><span lang="ar" dir="rtl">خُطْوَةً خُطْوَةً، دُونَ إِعْطَاءِ الجَوَابِ. حَالِيًّا لِعُمْرِ ١٣+ فَقَطْ.</span></p></div>
+    </section>
+    <div class="gate-actions s-join">
       <a class="g-btn gold" data-gate="signup" href="./waitlist/"><span class="w-closed"><span lang="ar">اِنْضَمُّوا إِلَى قَائِمَةِ الانْتِظَارِ</span> <span class="en en-block" lang="en" dir="ltr">Join the waitlist</span></span><span class="w-open"><span lang="ar">سَجِّلْ مَجَّانًا</span> <span class="en en-block" lang="en" dir="ltr">Sign up free</span></span></a>
-      <button type="button" class="g-btn soft w-open" data-gate="free"><span lang="ar">شَاهِدِ التَّطْبِيقَ</span> <span class="en" lang="en" dir="ltr">See the app</span></button>
-      <button type="button" class="g-link w-closed" data-gate="invite"><span lang="ar">لَدَيَّ دَعْوَةٌ</span> <span class="en" lang="en" dir="ltr">I have an invite</span></button>
+      <button type="button" class="g-btn soft w-open" data-gate="free"><span lang="ar">شَاهِدِ التَّطْبِيقَ</span></button>
+      <button type="button" class="g-link w-closed" data-gate="invite"><span lang="ar">لَدَيَّ دَعْوَةٌ</span></button>
       <button type="button" class="g-link" data-gate="login"><span lang="ar">لَدَيَّ حِسَابٌ: تَسْجِيلُ الدُّخُولِ</span> <span class="en" lang="en" dir="ltr">I have an account</span></button>
     </div>
   </div>
@@ -154,6 +213,6 @@ a.g-link{display:inline-block;text-decoration:none}
 </div>
 
 <noscript><p style="padding:20px;text-align:center">Please turn on JavaScript to use Sakr.</p></noscript>
-<script defer src="./app.2b2bb12a96.js"></script>
+<script defer src="./app.d1014c329d.js"></script>
 </body>
 </html>
